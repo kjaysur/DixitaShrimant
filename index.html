@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>સીમંત સંસ્કાર આમંત્રણ — દીક્ષિતા અને કેતન જયસુર</title>
+    <!-- Google Fonts for ultra-sharp Gujarati rendering & decorative accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@500;600;700;800&family=Rasa:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --maroon-deep: #3a040e;
+            --maroon-rich: #6b0f1a;
+            --crimson-royal: #8e1624;
+            --gold-bright: #f7d06b;
+            --gold-antique: #c8962e;
+            --gold-dark: #8c6214;
+            --ivory-cream: #fffaf0;
+            --parchment: #fdf3dc;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at 50% 35%, #4a0814 0%, #1d0206 75%, #0d0002 100%);
+            font-family: 'Noto Sans Gujarati', sans-serif;
+            color: var(--ivory-cream);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .font-guj-serif {
+            font-family: 'Noto Serif Gujarati', 'Rasa', serif;
+            line-height: 1.55;
+        }
+
+        .font-guj-sans {
+            font-family: 'Noto Sans Gujarati', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* 9:16 Vertical Video Stage */
+        #video-wrapper {
+            position: relative;
+            width: min(94vw, calc((100dvh - 148px) * 9 / 16));
+            aspect-ratio: 9 / 16;
+            max-width: 430px;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.85),
+                0 0 0 2px rgba(247, 208, 107, 0.45),
+                0 0 40px rgba(200, 150, 46, 0.28);
+            background: radial-gradient(circle at 50% 35%, #fffdf7 0%, #faebd0 65%, #efd5a7 100%);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+
+        /* Clean Record Mode */
+        body.record-mode {
+            background: #000000;
+            padding: 0;
+        }
+
+        body.record-mode #video-wrapper {
+            width: min(100vw, calc(100dvh * 9 / 16));
+            height: min(100dvh, calc(100vw * 16 / 9));
+            max-width: none;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        body.record-mode #controls-panel,
+        body.record-mode #top-header,
+        body.record-mode .interactive-hint-badge,
+        body.record-mode .record-hide {
+            display: none !important;
+        }
+
+        #exit-record-btn {
+            display: none;
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 100;
+            background: rgba(29, 2, 6, 0.55);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(247, 208, 107, 0.35);
+            color: #f7d06b;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            cursor: pointer;
+            opacity: 0.35;
+            transition: opacity 0.25s ease;
+        }
+
+        #exit-record-btn:hover,
+        #exit-record-btn:active {
+            opacity: 1;
+        }
+
+        body.record-mode #exit-record-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Royal Opening Curtain Overlay */
+        #opening-curtain {
+            position: absolute;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: visibility 1.25s ease;
+        }
+
+        #opening-curtain.opened {
+            pointer-events: none;
+            visibility: hidden;
+        }
+
+        .curtain-half {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50.5%;
+            background:
+                radial-gradient(circle at 20% 25%, rgba(247, 208, 107, 0.14) 2px, transparent 3px),
+                radial-gradient(circle at 75% 65%, rgba(247, 208, 107, 0.14) 2px, transparent 3px),
+                linear-gradient(135deg, #690b17 0%, #44040c 50%, #7d111f 100%);
+            background-size: 26px 26px, 26px 26px, 100% 100%;
+            transition: transform 1.2s cubic-bezier(0.76, 0, 0.24, 1);
+            box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.65);
+        }
+
+        .curtain-left {
+            left: 0;
+            border-right: 2px solid #d49b27;
+        }
+
+        .curtain-right {
+            right: 0;
+            border-left: 2px solid #d49b27;
+        }
+
+        #opening-curtain.opened .curtain-left {
+            transform: translateX(-102%);
+        }
+
+        #opening-curtain.opened .curtain-right {
+            transform: translateX(102%);
+        }
+
+        #curtain-seal-card {
+            position: relative;
+            z-index: 52;
+            transition: opacity 0.55s ease, transform 0.65s ease;
+        }
+
+        #opening-curtain.opened #curtain-seal-card {
+            opacity: 0;
+            transform: scale(0.85);
+        }
+
+        @keyframes pulseSeal {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(247, 208, 107, 0.65), 0 12px 30px rgba(0,0,0,0.6); }
+            50% { box-shadow: 0 0 0 14px rgba(247, 208, 107, 0), 0 12px 30px rgba(0,0,0,0.6); }
+        }
+
+        .seal-btn-pulse {
+            animation: pulseSeal 2.2s infinite;
+        }
+
+        /* Ornate Bandhani & Gold Frame Overlay */
+        .royal-frame {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 20;
+            border: 10px solid transparent;
+            border-image: linear-gradient(135deg, #7c101d 0%, #c8962e 25%, #660a15 50%, #f7d06b 75%, #7c101d 100%) 1;
+        }
+
+        .inner-gold-border {
+            position: absolute;
+            inset: 12px;
+            border: 1.5px solid rgba(180, 128, 32, 0.65);
+            border-radius: 14px;
+            pointer-events: none;
+            z-index: 21;
+            box-shadow: inset 0 0 18px rgba(200, 150, 46, 0.22);
+        }
+
+        /* Scene System */
+        .scene {
+            position: absolute;
+            inset: 0;
+            padding: 24px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.03);
+            transition: opacity 0.85s ease, transform 1.1s ease, visibility 0.85s;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .scene.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            z-index: 12;
+        }
+
+        /* Keyframe Animations */
+        @keyframes swingBell {
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(6deg); }
+        }
+
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes rockCradle {
+            0%, 100% { transform: rotate(-4.5deg); }
+            50% { transform: rotate(4.5deg); }
+        }
+
+        @keyframes rockCradleJoyful {
+            0% { transform: rotate(0deg); }
+            15% { transform: rotate(-13deg); }
+            35% { transform: rotate(12deg); }
+            55% { transform: rotate(-9deg); }
+            75% { transform: rotate(7deg); }
+            90% { transform: rotate(-3deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        @keyframes krishnaBlessGlow {
+            0% { transform: scale(1); filter: drop-shadow(0 0 0px rgba(247, 208, 107, 0)); }
+            40% { transform: scale(1.07) translateY(-4px); filter: drop-shadow(0 0 18px rgba(247, 208, 107, 0.95)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 0px rgba(247, 208, 107, 0)); }
+        }
+
+        @keyframes rotateRays {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes flickerFlame {
+            0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.95; }
+            35% { transform: scaleY(1.12) scaleX(0.92); opacity: 1; }
+            70% { transform: scaleY(0.93) scaleX(1.05); opacity: 0.88; }
+        }
+
+        @keyframes unrollScroll {
+            0% { clip-path: inset(48% 0 48% 0 round 12px); transform: scaleY(0.92); }
+            100% { clip-path: inset(0% 0 0% 0 round 12px); transform: scaleY(1); }
+        }
+
+        @keyframes shimmerGold {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes noteDrift {
+            0% { transform: translate(0, 0) scale(0.8) rotate(-10deg); opacity: 0; }
+            30% { opacity: 0.9; }
+            100% { transform: translate(18px, -38px) scale(1.15) rotate(12deg); opacity: 0; }
+        }
+
+        .bell-swing-left {
+            transform-origin: top center;
+            animation: swingBell 3.2s ease-in-out infinite;
+        }
+
+        .bell-swing-right {
+            transform-origin: top center;
+            animation: swingBell 3.2s ease-in-out infinite reverse;
+        }
+
+        .cradle-swing {
+            transform-origin: 50% 12%;
+            animation: rockCradle 2.8s ease-in-out infinite;
+        }
+
+        .cradle-swing.joyful {
+            animation: rockCradleJoyful 1.9s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        .krishna-blessing-active {
+            animation: krishnaBlessGlow 1.6s ease-out;
+        }
+
+        .rays-spin {
+            transform-origin: center;
+            animation: rotateRays 28s linear infinite;
+        }
+
+        .flame-flicker {
+            transform-origin: center bottom;
+            animation: flickerFlame 1.4s ease-in-out infinite;
+        }
+
+        .float-slow {
+            animation: floatGentle 3.5s ease-in-out infinite;
+        }
+
+        .scene.active .scroll-reveal {
+            animation: unrollScroll 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .gold-shimmer-text {
+            background: linear-gradient(90deg, #7a111e 0%, #b8821c 30%, #7a111e 50%, #b8821c 70%, #7a111e 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmerGold 5s linear infinite;
+        }
+
+        /* Staggered text entrance inside active scene */
+        .stagger-1, .stagger-2, .stagger-3, .stagger-4 {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.75s ease, transform 0.75s ease;
+        }
+
+        .scene.active .stagger-1 { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
+        .scene.active .stagger-2 { opacity: 1; transform: translateY(0); transition-delay: 0.55s; }
+        .scene.active .stagger-3 { opacity: 1; transform: translateY(0); transition-delay: 0.95s; }
+        .scene.active .stagger-4 { opacity: 1; transform: translateY(0); transition-delay: 1.35s; }
+
+        /* Parchment Card Styling */
+        .parchment-panel {
+            background: linear-gradient(180deg, rgba(255, 253, 246, 0.95) 0%, rgba(252, 239, 210, 0.95) 100%);
+            border: 1.5px solid #c8962e;
+            box-shadow:
+                0 10px 25px rgba(85, 12, 22, 0.14),
+                inset 0 0 0 3px rgba(255, 250, 240, 0.9),
+                inset 0 0 0 4px rgba(142, 22, 36, 0.25);
+            border-radius: 16px;
+        }
+
+        /* Floating Blessing Toast inside Card */
+        #blessing-toast {
+            position: absolute;
+            top: 66px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            width: 86%;
+            max-width: 310px;
+            background: linear-gradient(135deg, #6b0f1a 0%, #44050d 100%);
+            border: 1.5px solid #f7d06b;
+            color: #fffaf0;
+            padding: 8px 12px;
+            border-radius: 14px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+            z-index: 35;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            text-align: center;
+        }
+
+        #blessing-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Custom Range Scrubber */
+        input[type="range"].timeline-scrubber {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 250, 240, 0.2);
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"].timeline-scrubber::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #f7d06b;
+            border: 2px solid #5c0914;
+            box-shadow: 0 0 8px rgba(247, 208, 107, 0.8);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="py-2 px-3">
+
+    <!-- Hidden HTML5 Audio Element (Auto-loads ./music.mp3 if hosted in same folder, or loads user's custom MP3) -->
+    <audio id="real-mp3-player" loop preload="auto"></audio>
+    <input type="file" id="mp3-file-input" accept="audio/*" class="hidden" onchange="handleCustomMp3Upload(event)">
+
+    <!-- Subtle Exit Button when in Clean Record Mode -->
+    <button id="exit-record-btn" onclick="toggleRecordMode()" title="Exit Clean Screen-Record Mode">
+        <span>✕</span> Exit Clean Mode
+    </button>
+
+    <!-- Compact Top Title & Record Mode Quick Button (Hidden in Record Mode) -->
+    <div id="top-header" class="w-full max-w-[430px] flex items-center justify-between mb-1.5 px-1">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] bg-amber-500/15 border border-amber-400/30 text-amber-200 font-medium">
+            <span>🪷</span> સીમંત સંસ્કાર • જયસુર પરિવાર
+        </span>
+        <button onclick="toggleRecordMode()" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#8e1624] hover:bg-[#a61c2c] text-amber-100 border border-amber-400/40 text-[11px] font-semibold shadow-sm active:scale-95 transition" title="Hide all controls for clean screen-recording">
+            <span>⏺</span> Record View
+        </button>
+    </div>
+
+    <!-- 9:16 VERTICAL VIDEO VIEWPORT -->
+    <main id="video-wrapper" aria-label="Seemant Sanskar Interactive Video Invitation">
+
+        <!-- =========================================================
+             INTERACTIVE ROYAL BANDHANI CURTAIN & LOTUS SEAL
+        ========================================================== -->
+        <div id="opening-curtain">
+            <div class="curtain-half curtain-left"></div>
+            <div class="curtain-half curtain-right"></div>
+
+            <div id="curtain-seal-card" class="px-4 py-5 mx-3 rounded-2xl bg-[#2d0309]/95 backdrop-blur-md border-2 border-[#d49b27] text-center shadow-2xl max-w-[330px] w-full">
+                <!-- Top Devotional Invocations -->
+                <div class="space-y-1 mb-1.5">
+                    <div class="flex items-center justify-center gap-1.5 flex-wrap font-guj-serif font-bold text-[#ffe28a] text-[11px] sm:text-xs tracking-wide drop-shadow">
+                        <span>|| શ્રી વિજવાસણ માતાજી ||</span>
+                        <span class="text-[#d49b27]">•</span>
+                        <span>|| શ્રી ગાત્રાળ માતાજી ||</span>
+                    </div>
+                    <p class="font-guj-serif font-bold text-[#ffe28a] text-[11.5px] sm:text-xs tracking-wide drop-shadow">
+                        || જય સુરાપુરા દાદા ||
+                    </p>
+                </div>
+
+                <div class="w-32 h-[1px] mx-auto my-1.5 bg-gradient-to-r from-transparent via-[#f7d06b]/70 to-transparent"></div>
+
+                <p class="font-guj-serif font-bold text-[#f7d06b] text-xs sm:text-sm tracking-wide mb-1">
+                    || શ્રી ગણેશાય નમઃ ||
+                </p>
+                <div class="w-24 h-[1px] mx-auto mb-3 bg-gradient-to-r from-transparent via-[#f7d06b] to-transparent"></div>
+
+                <!-- Glowing Golden Lotus Emblem -->
+                <div class="w-15 h-15 mx-auto mb-2.5 rounded-full bg-gradient-to-br from-amber-300/20 to-amber-600/20 border border-amber-300/50 flex items-center justify-center float-slow">
+                    <svg class="w-10 h-10" viewBox="0 0 80 65" fill="none">
+                        <path d="M40,8 C30,22 30,42 40,52 C50,42 50,22 40,8 Z" fill="#f7d06b"/>
+                        <path d="M40,14 C22,23 17,40 36,52 C34,38 36,26 40,14 Z" fill="#e09f1f"/>
+                        <path d="M40,14 C58,23 63,40 44,52 C46,38 44,26 40,14 Z" fill="#e09f1f"/>
+                        <path d="M14,32 C14,45 27,53 39,53 C29,44 22,38 14,32 Z" fill="#ff9f1c"/>
+                        <path d="M66,32 C66,45 53,53 41,53 C51,44 58,38 66,32 Z" fill="#ff9f1c"/>
+                    </svg>
+                </div>
+
+                <h2 class="font-guj-serif font-extrabold text-xl text-[#fffaf0] mb-1">
+                    સીમંત સંસ્કાર આમંત્રણ
+                </h2>
+                <p class="font-guj-sans text-xs text-amber-200/90 mb-4">
+                    દીક્ષિતા અને કેતન જયસુર
+                </p>
+
+                <button onclick="openInvitation(event)" class="seal-btn-pulse w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-[#f7d06b] via-[#ffe28a] to-[#d49b27] text-[#3a040e] font-guj-serif font-extrabold text-sm shadow-lg active:scale-95 transition cursor-pointer">
+                    આમંત્રણ ખોલો • Open Invite
+                </button>
+                <p id="curtain-audio-hint" class="text-[10px] text-amber-200/75 mt-2.5">
+                    🎶 મધુર કૃષ્ણ બંસરી અને સંતૂર સંગીત
+                </p>
+            </div>
+        </div>
+
+        <!-- Floating Interactive Blessing Toast -->
+        <div id="blessing-toast">
+            <p id="blessing-toast-text" class="font-guj-serif font-bold text-xs sm:text-sm text-[#ffe28a] leading-snug"></p>
+        </div>
+
+        <!-- Subtle Background Mandala Watermark -->
+        <svg class="absolute inset-0 w-full h-full opacity-[0.07] pointer-events-none" viewBox="0 0 400 711" fill="none">
+            <g transform="translate(200, 355)">
+                <circle r="170" stroke="#8e1624" stroke-width="2" stroke-dasharray="6 4"/>
+                <circle r="145" stroke="#b8821c" stroke-width="1.5"/>
+                <circle r="110" stroke="#8e1624" stroke-width="2" stroke-dasharray="3 3"/>
+                <circle r="75" stroke="#b8821c" stroke-width="1.5"/>
+                <path d="M0,-170 L18,-135 L0,-100 L-18,-135 Z M0,170 L18,135 L0,100 L-18,135 Z M-170,0 L-135,18 L-100,0 L-135,-18 Z M170,0 L135,18 L100,0 L135,-18 Z" fill="#8e1624"/>
+                <path d="M-120,-120 L-85,-105 L-70,-70 L-105,-85 Z M120,-120 L85,-105 L70,-70 L105,-85 Z M-120,120 L-85,105 L-70,70 L-105,85 Z M120,120 L85,105 L70,70 L105,85 Z" fill="#b8821c"/>
+            </g>
+        </svg>
+
+        <!-- Top Hanging Marigold Toran & Brass Temple Bells (Persistent across video) -->
+        <div class="absolute top-0 left-0 right-0 z-20 pointer-events-none">
+            <svg viewBox="0 0 360 88" class="w-full h-auto drop-shadow-sm">
+                <!-- Mango Leaves & Marigold Garlands -->
+                <path d="M0,10 Q90,48 180,14 Q270,48 360,10" stroke="#2d6a2e" stroke-width="4" fill="none"/>
+                <path d="M0,12 Q90,54 180,16 Q270,54 360,12" stroke="#e67e00" stroke-width="6" stroke-dasharray="1 7" stroke-linecap="round" fill="none"/>
+                <path d="M0,12 Q90,54 180,16 Q270,54 360,12" stroke="#ffb703" stroke-width="4" stroke-dasharray="1 7" stroke-dashoffset="3.5" stroke-linecap="round" fill="none"/>
+                <!-- Center Auspicious Lotus Tassel -->
+                <line x1="180" y1="14" x2="180" y2="34" stroke="#b8821c" stroke-width="2"/>
+                <circle cx="180" cy="36" r="5" fill="#d90429"/>
+                <circle cx="180" cy="36" r="2.5" fill="#ffd166"/>
+                <!-- Left Swaying Bell -->
+                <g class="bell-swing-left" style="transform-origin: 42px 18px;">
+                    <line x1="42" y1="18" x2="42" y2="44" stroke="#9e6b14" stroke-width="2"/>
+                    <path d="M32,62 C32,50 36,44 42,44 C48,44 52,50 52,62 L56,66 L28,66 Z" fill="url(#goldGrad)"/>
+                    <circle cx="42" cy="68" r="3" fill="#8e1624"/>
+                </g>
+                <!-- Right Swaying Bell -->
+                <g class="bell-swing-right" style="transform-origin: 318px 18px;">
+                    <line x1="318" y1="18" x2="318" y2="44" stroke="#9e6b14" stroke-width="2"/>
+                    <path d="M308,62 C308,50 312,44 318,44 C324,44 328,50 328,62 L332,66 L304,66 Z" fill="url(#goldGrad)"/>
+                    <circle cx="318" cy="68" r="3" fill="#8e1624"/>
+                </g>
+                <defs>
+                    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffe082"/>
+                        <stop offset="50%" stop-color="#d49b27"/>
+                        <stop offset="100%" stop-color="#8c5e0a"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <!-- Ornate Frame Borders -->
+        <div class="royal-frame"></div>
+        <div class="inner-gold-border"></div>
+
+        <!-- Continuous Canvas Particle Layer (Marigold Petals, Rose Petals & Interactive Bursts) -->
+        <canvas id="particle-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-15"></canvas>
+
+        <!-- =========================================================
+             SCENE 1 (0s - 8s): શ્રી ગણેશ વંદના (AUSPICIOUS OPENING)
+        ========================================================== -->
+        <section id="scene-1" class="scene active">
+            <!-- Top Devotional Invocations + Ganesha Invocation Header -->
+            <div class="stagger-1 mb-1.5 mt-5 w-full max-w-[330px]">
+                <div class="px-2.5 py-1.5 mb-1.5 rounded-xl bg-[#7c101d]/10 border border-[#c8962e]/55 shadow-sm">
+                    <div class="flex items-center justify-center gap-1.5 flex-wrap font-guj-serif font-extrabold text-[#7c101d] text-[10.5px] sm:text-[11.5px] leading-snug">
+                        <span>|| શ્રી વિજવાસણ માતાજી ||</span>
+                        <span class="text-[#b8821c]">•</span>
+                        <span>|| શ્રી ગાત્રાળ માતાજી ||</span>
+                    </div>
+                    <p class="font-guj-serif font-extrabold text-[#7c101d] text-[11px] sm:text-xs mt-0.5 leading-snug">
+                        || જય સુરાપુરા દાદા ||
+                    </p>
+                </div>
+
+                <p class="font-guj-serif font-bold text-[#7c101d] text-sm sm:text-base tracking-wide drop-shadow-sm">
+                    || શ્રી ગણેશાય નમઃ ||
+                </p>
+                <div class="w-28 h-[1.5px] mx-auto mt-1 bg-gradient-to-r from-transparent via-[#c8962e] to-transparent"></div>
+            </div>
+
+            <!-- Golden Ganesha Emblem with Rotating Divine Rays -->
+            <div onclick="triggerGaneshaBlessing(event)" class="stagger-2 relative w-36 h-36 sm:w-40 sm:h-40 flex items-center justify-center my-1 cursor-pointer" title="Tap for Lord Ganesha's blessings">
+                <!-- Divine Sunburst Rays -->
+                <svg class="absolute inset-0 w-full h-full rays-spin opacity-65" viewBox="0 0 200 200">
+                    <g transform="translate(100,100)">
+                        <circle r="86" fill="none" stroke="#d49b27" stroke-width="1" stroke-dasharray="4 6"/>
+                        <path d="M0,-95 L6,-65 L-6,-65 Z M0,95 L6,65 L-6,65 Z M-95,0 L-65,6 L-65,-6 Z M95,0 L65,6 L65,-6 Z
+                                 M-67,-67 L-42,-50 L-50,-42 Z M67,-67 L42,-50 L50,-42 Z M-67,67 L-42,50 L-50,42 Z M67,67 L42,50 L50,42 Z"
+                              fill="#e0a93a" opacity="0.55"/>
+                    </g>
+                </svg>
+
+                <!-- Glowing Halo -->
+                <div class="absolute w-32 h-32 rounded-full bg-amber-300/35 blur-xl"></div>
+
+                <!-- Artistic Golden Lord Ganesha Illustration -->
+                <svg class="relative w-34 h-34 float-slow drop-shadow-md" viewBox="0 0 200 200" fill="none">
+                    <!-- Ornate Arch / Prabhavali -->
+                    <path d="M42,155 C32,105 52,42 100,32 C148,42 168,105 158,155" stroke="url(#ganeshaGold)" stroke-width="4" stroke-linecap="round" fill="rgba(255,245,220,0.45)"/>
+                    <!-- Crown (Mukut) -->
+                    <path d="M82,58 L100,34 L118,58 Z" fill="url(#ganeshaGold)"/>
+                    <path d="M76,65 C84,54 116,54 124,65 Z" fill="#8e1624"/>
+                    <circle cx="100" cy="48" r="3.5" fill="#fff3c4"/>
+                    <!-- Large Ears -->
+                    <path d="M74,72 C52,66 48,96 68,104 C73,106 76,98 76,90" fill="url(#ganeshaGold)" opacity="0.9"/>
+                    <path d="M126,72 C148,66 152,96 132,104 C127,106 124,98 124,90" fill="url(#ganeshaGold)" opacity="0.9"/>
+                    <!-- Head & Trunk -->
+                    <path d="M76,72 C76,58 124,58 124,72 C126,92 114,104 105,107 C103,118 108,128 119,126 C125,125 125,118 120,117"
+                          stroke="url(#ganeshaGold)" stroke-width="11" stroke-linecap="round" fill="none"/>
+                    <ellipse cx="100" cy="82" rx="22" ry="20" fill="url(#ganeshaGold)"/>
+                    <!-- Tilak on Forehead -->
+                    <path d="M97,67 L97,75 M103,67 L103,75" stroke="#fff8e1" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="100" cy="72" r="2" fill="#d90429"/>
+                    <!-- Expressive Eyes -->
+                    <path d="M88,80 Q92,77 95,80" stroke="#4a0814" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M105,80 Q108,77 112,80" stroke="#4a0814" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- Curved Trunk -->
+                    <path d="M95,88 C95,105 97,125 112,126 C119,126 121,120 117,117" stroke="#b57714" stroke-width="8.5" stroke-linecap="round" fill="none"/>
+                    <!-- Tusks -->
+                    <path d="M87,96 L82,103" stroke="#fffdf7" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M113,96 L116,100" stroke="#fffdf7" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Torso & Dhoti -->
+                    <path d="M72,115 C64,132 72,152 100,152 C128,152 136,132 128,115 C118,108 82,108 72,115 Z" fill="url(#crimsonCloth)"/>
+                    <path d="M78,114 Q100,130 122,114" stroke="#f7d06b" stroke-width="3" fill="none"/>
+                    <!-- Lotus Seat -->
+                    <path d="M56,158 Q100,146 144,158 Q126,170 100,170 Q74,170 56,158 Z" fill="#e63946"/>
+                    <path d="M68,156 Q100,143 132,156 Q116,166 100,166 Q84,166 68,156 Z" fill="#f7d06b"/>
+                </svg>
+            </div>
+
+            <!-- Welcome Message & Title -->
+            <div class="stagger-3 parchment-panel px-4 py-3.5 mt-1 w-full max-w-[315px]">
+                <h1 class="font-guj-serif font-extrabold text-lg sm:text-xl gold-shimmer-text mb-1">
+                    સીમંત સંસ્કાર આમંત્રણ
+                </h1>
+                <p class="font-guj-serif font-bold text-[#6b0f1a] text-base sm:text-lg leading-snug">
+                    જયસુર પરિવાર આપનું<br>હાર્દિક સ્વાગત કરે છે
+                </p>
+                <div class="flex items-center justify-center gap-2 mt-2 text-[#a67317]">
+                    <span class="h-[1px] w-10 bg-[#c8962e]"></span>
+                    <span class="text-xs">❖</span>
+                    <span class="h-[1px] w-10 bg-[#c8962e]"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SCENE 2 (8s - 18s): INTERACTIVE BAL KRISHNA & WOODEN CRADLE (પારણું)
+        ========================================================== -->
+        <section id="scene-2" class="scene">
+            <!-- Interactive SVG Scene: Cute Bal Krishna (with Butter Pot & Peacock Feather) + Wooden Cradle -->
+            <div class="stagger-1 relative w-full max-w-[335px] h-[250px] flex items-center justify-center">
+                <svg viewBox="0 0 340 270" class="w-full h-full overflow-visible">
+                    <defs>
+                        <linearGradient id="krishnaSkin" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#64b5f6"/>
+                            <stop offset="65%" stop-color="#2b7de9"/>
+                            <stop offset="100%" stop-color="#1954a6"/>
+                        </linearGradient>
+                        <linearGradient id="pitambara" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ffe066"/>
+                            <stop offset="100%" stop-color="#e09f1f"/>
+                        </linearGradient>
+                        <linearGradient id="woodFrame" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#8b3a1e"/>
+                            <stop offset="50%" stop-color="#5e210d"/>
+                            <stop offset="100%" stop-color="#3b1205"/>
+                        </linearGradient>
+                        <linearGradient id="matkiGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#d97724"/>
+                            <stop offset="100%" stop-color="#7c2d12"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Soft Golden Floor Glow -->
+                    <ellipse cx="170" cy="248" rx="140" ry="13" fill="rgba(200, 150, 46, 0.25)"/>
+
+                    <!-- === INTERACTIVE TRADITIONAL GUJARATI WOODEN CRADLE (પારણું) ON RIGHT === -->
+                    <g id="interactive-cradle-group" onclick="swingCradleInteractive(event)" transform="translate(155, 22)" class="cursor-pointer">
+                        <title>Tap to swing the cradle (પારણું ઝુલાવો)</title>
+                        <!-- Left & Right Carved Wooden Pillars -->
+                        <rect x="14" y="22" width="8" height="195" rx="4" fill="url(#woodFrame)"/>
+                        <rect x="142" y="22" width="8" height="195" rx="4" fill="url(#woodFrame)"/>
+                        <!-- Pillar Base Feet -->
+                        <path d="M4,218 Q18,208 32,218 Z" fill="#5e210d"/>
+                        <path d="M132,218 Q146,208 160,218 Z" fill="#5e210d"/>
+                        <!-- Top Carved Crossbar -->
+                        <rect x="6" y="16" width="152" height="10" rx="5" fill="url(#woodFrame)"/>
+                        <circle cx="18" cy="14" r="6" fill="#d49b27"/>
+                        <circle cx="146" cy="14" r="6" fill="#d49b27"/>
+                        <circle cx="82" cy="13" r="7" fill="#d49b27"/>
+
+                        <!-- Swinging Cradle Basket Group -->
+                        <g id="cradle-basket" class="cradle-swing" style="transform-origin: 82px 24px;">
+                            <!-- Brass Suspension Chains -->
+                            <line x1="42" y1="24" x2="36" y2="128" stroke="#c8962e" stroke-width="2.5" stroke-dasharray="4 2"/>
+                            <line x1="122" y1="24" x2="128" y2="128" stroke="#c8962e" stroke-width="2.5" stroke-dasharray="4 2"/>
+                            <!-- Flower Garlands on Chains -->
+                            <circle cx="39" cy="60" r="4" fill="#ff9f1c"/>
+                            <circle cx="38" cy="72" r="4" fill="#e63946"/>
+                            <circle cx="37" cy="84" r="4" fill="#ffbf69"/>
+                            <circle cx="125" cy="60" r="4" fill="#ff9f1c"/>
+                            <circle cx="126" cy="72" r="4" fill="#e63946"/>
+                            <circle cx="127" cy="84" r="4" fill="#ffbf69"/>
+
+                            <!-- Canopy Silk Drape -->
+                            <path d="M36,125 Q82,102 128,125" stroke="#c9184a" stroke-width="4" fill="rgba(255, 214, 224, 0.45)"/>
+
+                            <!-- Wooden Cradle Basket -->
+                            <path d="M26,128 L138,128 L126,172 Q82,184 38,172 Z" fill="url(#woodFrame)" stroke="#d49b27" stroke-width="2"/>
+                            <!-- Decorative Gold Lattice on Cradle -->
+                            <path d="M38,142 L126,142 M42,156 L122,156" stroke="#f7d06b" stroke-width="1.5" stroke-dasharray="6 4"/>
+                            <!-- Soft Baby Cushion Inside -->
+                            <ellipse cx="82" cy="128" rx="44" ry="8" fill="#fff0f3" stroke="#ffb3c1" stroke-width="1.5"/>
+                        </g>
+                    </g>
+
+                    <!-- === INTERACTIVE CUTE BAL KRISHNA WITH BUTTER POT (માખણ મટકી) ON LEFT === -->
+                    <g id="interactive-krishna-group" onclick="blessFromKrishna(event)" transform="translate(18, 48)" class="cursor-pointer">
+                        <title>Tap Bal Krishna for blessings</title>
+                        <!-- Soft Halo behind Bal Krishna -->
+                        <circle id="krishna-halo" cx="72" cy="75" r="56" fill="rgba(255, 224, 102, 0.38)"/>
+
+                        <!-- Lotus Base under Bal Krishna -->
+                        <path d="M28,176 Q72,163 116,176 Q98,189 72,189 Q46,189 28,176 Z" fill="#e63946"/>
+                        <path d="M40,174 Q72,161 104,174 Q88,184 72,184 Q56,184 40,174 Z" fill="#f7d06b"/>
+
+                        <!-- Peacock Feather (Morpankh) on Crown -->
+                        <g transform="translate(74, 6) rotate(14)">
+                            <path d="M0,26 Q4,10 12,0" stroke="#2d6a2e" stroke-width="2" fill="none"/>
+                            <ellipse cx="12" cy="0" rx="9" ry="12" fill="#2a9d8f"/>
+                            <ellipse cx="12" cy="0" rx="6" ry="8" fill="#e9c46a"/>
+                            <ellipse cx="12" cy="1" rx="3.5" ry="5" fill="#1d3557"/>
+                        </g>
+
+                        <!-- Golden Crown (Mukut) -->
+                        <path d="M52,38 L72,18 L92,38 Z" fill="#f7d06b" stroke="#9e6b14" stroke-width="1.5"/>
+                        <rect x="50" y="36" width="44" height="7" rx="3.5" fill="#d90429"/>
+                        <circle cx="72" cy="39.5" r="2.5" fill="#fff3b0"/>
+
+                        <!-- Curly Dark Hair -->
+                        <circle cx="50" cy="48" r="8" fill="#1a1a2e"/>
+                        <circle cx="94" cy="48" r="8" fill="#1a1a2e"/>
+                        <circle cx="47" cy="60" r="7" fill="#1a1a2e"/>
+                        <circle cx="97" cy="60" r="7" fill="#1a1a2e"/>
+
+                        <!-- Cute Round Face -->
+                        <circle cx="72" cy="58" r="24" fill="url(#krishnaSkin)"/>
+                        <!-- Tilak -->
+                        <path d="M70,42 L70,48 M74,42 L74,48" stroke="#fff8e1" stroke-width="1.8" stroke-linecap="round"/>
+                        <circle cx="72" cy="46" r="1.5" fill="#e63946"/>
+                        <!-- Big Joyful Eyes -->
+                        <circle cx="63" cy="57" r="3.2" fill="#111"/>
+                        <circle cx="64" cy="56" r="1" fill="#fff"/>
+                        <circle cx="81" cy="57" r="3.2" fill="#111"/>
+                        <circle cx="82" cy="56" r="1" fill="#fff"/>
+                        <!-- Rosy Cheeks & Sweet Smile -->
+                        <circle cx="57" cy="63" r="3" fill="#ff8fa3" opacity="0.55"/>
+                        <circle cx="87" cy="63" r="3" fill="#ff8fa3" opacity="0.55"/>
+                        <path d="M66,66 Q72,72 78,66" stroke="#4a0814" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+                        <!-- Chubby Body & Yellow Pitambara Dhoti -->
+                        <path d="M52,82 C46,105 50,132 72,132 C94,132 98,105 92,82 Z" fill="url(#krishnaSkin)"/>
+                        <path d="M48,112 C46,138 56,154 72,154 C88,154 98,138 96,112 Z" fill="url(#pitambara)" stroke="#b8821c" stroke-width="1.5"/>
+                        <!-- Golden Necklace & Waistband -->
+                        <path d="M58,83 Q72,95 86,83" stroke="#f7d06b" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                        <path d="M50,112 Q72,118 94,112" stroke="#d90429" stroke-width="3" fill="none"/>
+
+                        <!-- Left Arm holding Butter Pot (માખણ મટકી) -->
+                        <path d="M52,88 Q34,104 42,120" stroke="url(#krishnaSkin)" stroke-width="8" stroke-linecap="round" fill="none"/>
+                        <!-- Decorated Butter Pot (Matki) -->
+                        <g transform="translate(14, 114)">
+                            <ellipse cx="22" cy="24" rx="16" ry="14" fill="url(#matkiGrad)" stroke="#f7d06b" stroke-width="1.2"/>
+                            <rect x="11" y="8" width="22" height="5" rx="2.5" fill="#9a3412"/>
+                            <!-- Overflowing White Makhan (Butter) -->
+                            <path d="M12,9 Q22,1 32,9 Q28,15 22,12 Q16,16 12,9 Z" fill="#fffdf7"/>
+                            <path d="M15,23 Q22,28 29,23" stroke="#f7d06b" stroke-width="1.5" fill="none"/>
+                        </g>
+
+                        <!-- Right Arm Raised in Abhaya Blessing / Rocking Gesture -->
+                        <path d="M90,88 Q116,96 144,104" stroke="url(#krishnaSkin)" stroke-width="8.5" stroke-linecap="round" fill="none"/>
+                        <circle cx="146" cy="104" r="5" fill="url(#krishnaSkin)"/>
+                        <circle cx="140" cy="102" r="4.5" stroke="#f7d06b" stroke-width="2.5" fill="none"/>
+
+                        <!-- Cute Seated Legs -->
+                        <path d="M54,148 Q42,164 60,166" stroke="url(#krishnaSkin)" stroke-width="8" stroke-linecap="round" fill="none"/>
+                        <path d="M90,148 Q102,164 84,166" stroke="url(#krishnaSkin)" stroke-width="8" stroke-linecap="round" fill="none"/>
+                    </g>
+
+                    <!-- Floating Musical Notes -->
+                    <text x="38" y="122" fill="#9e6b14" font-size="16" style="animation: noteDrift 3s infinite ease-out;">♪</text>
+                    <text x="65" y="102" fill="#8e1624" font-size="18" style="animation: noteDrift 3.6s infinite 1.2s ease-out;">♫</text>
+                </svg>
+            </div>
+
+            <!-- Interactive Action Pills for Bal Krishna & Cradle (Hidden in Record View) -->
+            <div class="interactive-hint-badge stagger-2 flex items-center justify-center gap-2 mb-2">
+                <button onclick="swingCradleInteractive(event)" class="px-2.5 py-1 rounded-full bg-[#7c101d] hover:bg-[#961525] text-[#ffe28a] border border-[#d49b27] text-[11px] font-guj-sans font-semibold shadow-sm active:scale-95 transition">
+                    🪢 પારણું ઝુલાવો
+                </button>
+                <button onclick="blessFromKrishna(event)" class="px-2.5 py-1 rounded-full bg-[#fdf3dc] hover:bg-white text-[#7c101d] border border-[#c8962e] text-[11px] font-guj-sans font-bold shadow-sm active:scale-95 transition">
+                    🦚 બાળ કૃષ્ણ આશીર્વાદ
+                </button>
+            </div>
+
+            <!-- Couple & Main Gujarati Invitation Text -->
+            <div class="stagger-3 parchment-panel px-4 py-3 w-full max-w-[325px]">
+                <p class="font-guj-serif font-extrabold text-[#7c101d] text-base sm:text-lg mb-1">
+                    દીક્ષિતા અને કેતન જયસુર
+                </p>
+                <p class="font-guj-sans font-medium text-[#3b0c12] text-[12px] sm:text-[13px] leading-[1.58] text-center">
+                    નાનકડા પગલાંની આહટ અને ખુશીઓની સોગાત... દીક્ષિતા અને કેતન જયસુરના જીવનમાં નવા મહેમાનના આગમનની ખુશીમાં આયોજિત
+                    <strong class="text-[#7c101d] font-bold">સીમંત સંસ્કાર</strong>
+                    ના શુભ પ્રસંગે આપ સૌને સહપરિવાર પધારવા ભાવભર્યું આમંત્રણ છે.
+                </p>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SCENE 3 (18s - 27s): શુભ દિન અને સમય (DATE & TIME SCROLL)
+        ========================================================== -->
+        <section id="scene-3" class="scene">
+            <!-- Top Peacock & Auspicious Header -->
+            <div class="stagger-1 flex items-center justify-center gap-2 mb-2">
+                <svg class="w-10 h-10 drop-shadow-sm" viewBox="0 0 64 64" fill="none">
+                    <path d="M12,46 C6,32 14,14 28,14 C36,14 40,22 36,30" fill="#1b4332" opacity="0.25"/>
+                    <circle cx="18" cy="24" r="4" fill="#2a9d8f"/><circle cx="18" cy="24" r="1.8" fill="#1d3557"/>
+                    <circle cx="27" cy="18" r="4" fill="#2a9d8f"/><circle cx="27" cy="18" r="1.8" fill="#1d3557"/>
+                    <circle cx="13" cy="34" r="4" fill="#2a9d8f"/><circle cx="13" cy="34" r="1.8" fill="#1d3557"/>
+                    <path d="M44,18 C42,14 46,11 49,14 C50,18 46,24 46,32 C46,42 36,48 24,48 C34,42 38,34 40,24 Z" fill="#1d4ed8"/>
+                    <path d="M49,14 L54,15 L49,17 Z" fill="#f7d06b"/>
+                    <path d="M45,11 L43,7 M47,11 L47,7 M49,11 L51,7" stroke="#2a9d8f" stroke-width="1.3"/>
+                </svg>
+                <span class="font-guj-serif font-bold text-[#8e1624] text-sm tracking-wide">
+                    || શ્રી કૃષ્ણ શરણં મમ ||
+                </span>
+            </div>
+
+            <!-- Unrolling Royal Golden Scroll -->
+            <div class="w-full max-w-[325px] relative">
+                <!-- Top Wooden & Gold Scroll Roller -->
+                <div class="h-4 w-[104%] -ml-[2%] rounded-full bg-gradient-to-r from-[#6e4710] via-[#f7d06b] to-[#6e4710] shadow-md border border-[#5e210d] z-10 relative flex items-center justify-between px-1">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#7c101d]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#7c101d]"></span>
+                </div>
+
+                <!-- Scroll Body -->
+                <div class="scroll-reveal bg-gradient-to-b from-[#fffdf7] via-[#fdf2d9] to-[#f9e5b8] border-x-2 border-[#c8962e] px-4 py-5 shadow-xl space-y-3">
+                    <h2 class="font-guj-serif font-extrabold text-xl sm:text-2xl gold-shimmer-text">
+                        શુભ દિન અને સમય
+                    </h2>
+
+                    <div class="w-32 h-[1.5px] mx-auto bg-gradient-to-r from-transparent via-[#8e1624] to-transparent"></div>
+
+                    <!-- Date Box -->
+                    <div class="bg-[#7c101d]/8 border border-[#c8962e]/65 rounded-xl py-2.5 px-3">
+                        <p class="font-guj-serif font-extrabold text-[#7c101d] text-base sm:text-lg">
+                            તારીખ: ૧૦ જાન્યુઆરી, ૨૦૨૭ (રવિવાર)
+                        </p>
+                    </div>
+
+                    <!-- Time Box -->
+                    <div class="bg-[#7c101d]/8 border border-[#c8962e]/65 rounded-xl py-2.5 px-3">
+                        <p class="font-guj-serif font-extrabold text-[#7c101d] text-base sm:text-lg">
+                            સમય: સવારે ૮:૦૦ કલાકથી
+                        </p>
+                        <p class="text-[11px] font-semibold text-[#6b0f1a]/80 mt-0.5">
+                            (From 8:00 AM Morning)
+                        </p>
+                    </div>
+
+                    <!-- Save Date Calendar Button (Hidden in Record Mode) -->
+                    <div class="record-hide pt-1">
+                        <button onclick="downloadICS(event)" class="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full bg-[#7c101d] hover:bg-[#961525] text-[#ffe28a] border border-[#d49b27] text-xs font-guj-sans font-semibold shadow-sm active:scale-95 transition">
+                            <span>📅</span> Save Date (.ics)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bottom Wooden & Gold Scroll Roller -->
+                <div class="h-4 w-[104%] -ml-[2%] rounded-full bg-gradient-to-r from-[#6e4710] via-[#f7d06b] to-[#6e4710] shadow-md border border-[#5e210d] z-10 relative flex items-center justify-between px-1">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#7c101d]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#7c101d]"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SCENE 4 (27s - 35s): શુભ સ્થળ (VENUE & GOOGLE MAPS)
+        ========================================================== -->
+        <section id="scene-4" class="scene">
+            <!-- Header with Tiny Baby Footprints -->
+            <div class="stagger-1 flex items-center justify-center gap-2.5 mb-2.5">
+                <svg class="w-5 h-5 text-[#9e6b14]" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12,7 C9.5,7 8,9.5 8.5,13 C9,16.5 9.5,20 12,20 C14.5,20 15,16.5 15.5,13 C16,9.5 14.5,7 12,7 Z"/>
+                    <circle cx="9" cy="4.5" r="1.2"/><circle cx="11" cy="3.8" r="1.1"/><circle cx="13" cy="4" r="1"/><circle cx="14.8" cy="4.8" r="0.9"/><circle cx="16.2" cy="6" r="0.8"/>
+                </svg>
+                <h2 class="font-guj-serif font-extrabold text-[#7c101d] text-xl sm:text-2xl">
+                    શુભ સ્થળ
+                </h2>
+                <svg class="w-5 h-5 text-[#9e6b14] transform scale-x-[-1]" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12,7 C9.5,7 8,9.5 8.5,13 C9,16.5 9.5,20 12,20 C14.5,20 15,16.5 15.5,13 C16,9.5 14.5,7 12,7 Z"/>
+                    <circle cx="9" cy="4.5" r="1.2"/><circle cx="11" cy="3.8" r="1.1"/><circle cx="13" cy="4" r="1"/><circle cx="14.8" cy="4.8" r="0.9"/><circle cx="16.2" cy="6" r="0.8"/>
+                </svg>
+            </div>
+
+            <!-- Mandap Venue Details Card -->
+            <div class="stagger-2 parchment-panel p-4 w-full max-w-[325px] space-y-2.5 text-center">
+                <div class="w-11 h-11 mx-auto rounded-full bg-[#7c101d]/10 border border-[#c8962e] flex items-center justify-center text-lg">
+                    🏛️
+                </div>
+
+                <div class="space-y-1">
+                    <p class="font-guj-serif font-extrabold text-[#7c101d] text-sm sm:text-base leading-snug">
+                        શ્રી મચ્છુ કઠિયા સાઇ સુથાર સેવા ટ્રસ્ટ હોલ
+                    </p>
+                    <p class="font-sans font-bold text-[#5e0913] text-xs sm:text-[13px] leading-snug">
+                        Shree Machu Kathiya Sai Suthar Sewa Trust Hall
+                    </p>
+                    <p class="font-sans font-medium text-[#3b0c12]/90 text-[11px] sm:text-xs leading-relaxed pt-0.5">
+                        B21, Rajeswari Society, Opp. Mouni Hotel,<br>
+                        Isanpur, Ahmedabad, Gujarat 382443
+                    </p>
+                </div>
+
+                <!-- Ornamental Divider -->
+                <div class="flex items-center justify-center gap-2 text-[#b8821c]">
+                    <span class="h-[1px] w-14 bg-[#c8962e]"></span>
+                    <span class="text-xs">✦</span>
+                    <span class="h-[1px] w-14 bg-[#c8962e]"></span>
+                </div>
+
+                <!-- Google Maps & Calendar Action Buttons (Hidden in Record Mode) -->
+                <div class="record-hide pt-0.5 flex flex-wrap items-center justify-center gap-2">
+                    <a href="https://maps.app.goo.gl/KwRqmwxenpPmdPnB8"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       onclick="event.stopPropagation()"
+                       class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#7c101d] to-[#9e1928] text-[#ffe28a] border border-[#d49b27] text-xs font-guj-sans font-semibold shadow-md active:scale-95 transition">
+                        <span>📍</span> Google Maps પર સ્થળ જુઓ
+                    </a>
+                    <button onclick="downloadICS(event)" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-full bg-[#fdf3dc] hover:bg-white text-[#7c101d] border border-[#c8962e] text-xs font-guj-sans font-bold shadow-sm active:scale-95 transition">
+                        <span>📅</span> તારીખ સાચવો (.ics)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Subtle Krishna Sign-off -->
+            <div class="stagger-3 flex items-center justify-center gap-2 text-[#8c5e0a] mt-3">
+                <span class="text-xs">❖</span>
+                <span class="font-guj-serif font-bold text-xs sm:text-sm tracking-wider">જય શ્રી કૃષ્ણ</span>
+                <span class="text-xs">❖</span>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SCENE 5 (35s - 44s): નિમંત્રક અને શુભાશિષ (HOSTS & BLESSINGS)
+        ========================================================== -->
+        <section id="scene-5" class="scene">
+            <!-- Auspicious Kalash & Diya Emblem -->
+            <div class="stagger-1 mb-2">
+                <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-amber-300/30 to-amber-600/20 border border-[#c8962e] flex items-center justify-center float-slow shadow-sm">
+                    <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+                        <!-- Coconut & Mango Leaves -->
+                        <path d="M22,26 Q14,18 18,14 Q24,18 28,25" fill="#2d6a2e"/>
+                        <path d="M42,26 Q50,18 46,14 Q40,18 36,25" fill="#2d6a2e"/>
+                        <path d="M32,24 L32,12" stroke="#2d6a2e" stroke-width="2.5" stroke-linecap="round"/>
+                        <ellipse cx="32" cy="21" rx="7" ry="8" fill="#8b4513"/>
+                        <!-- Sacred Kalash Pot -->
+                        <path d="M22,28 L42,28 L45,35 C47,44 41,52 32,52 C23,52 17,44 19,35 Z" fill="#d97706" stroke="#7c101d" stroke-width="1.5"/>
+                        <path d="M20,38 Q32,43 44,38" stroke="#fef08a" stroke-width="2" fill="none"/>
+                        <!-- Swastik -->
+                        <path d="M32,33 L32,45 M26,39 L38,39" stroke="#7c101d" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Hosts & Blessing Card -->
+            <div class="stagger-2 parchment-panel p-4 w-full max-w-[325px] space-y-2.5 text-center">
+                <p class="font-guj-serif font-extrabold text-[#7c101d] text-lg sm:text-xl">
+                    નિમંત્રક
+                </p>
+
+                <div class="w-24 h-[1.5px] mx-auto bg-gradient-to-r from-transparent via-[#c8962e] to-transparent"></div>
+
+                <p class="font-guj-serif font-extrabold text-[#5e0913] text-base sm:text-lg">
+                    સમસ્ત જયસુર પરિવાર
+                </p>
+
+                <p class="font-guj-sans font-medium text-[#3b0c12] text-xs sm:text-[13px] leading-relaxed">
+                    આપના સ્નેહ, શુભેચ્છાઓ અને આશીર્વાદ અમારા પરિવાર માટે અણમોલ છે.<br>
+                    <strong class="text-[#7c101d] font-bold">જરૂરથી પધારશો જી!</strong>
+                </p>
+
+                <!-- Interactive Blessings Button & Counter (Hidden in Record Mode) -->
+                <div class="record-hide pt-1.5">
+                    <button onclick="sendBlessingShower(event)" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#7c101d] to-[#9e1928] text-[#ffe28a] border border-[#d49b27] text-xs font-guj-sans font-semibold shadow-md active:scale-95 transition">
+                        <span>🌸</span> આશીર્વાદ મોકલો (<span id="blessing-counter">૧૦૮</span>)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Final Devotional Sign-off -->
+            <div class="stagger-3 flex items-center justify-center gap-2 text-[#8c5e0a] mt-3">
+                <span class="text-xs">🪷</span>
+                <span class="font-guj-serif font-bold text-xs sm:text-sm tracking-wider">|| શ્રી કૃષ્ણ શરણં મમ ||</span>
+                <span class="text-xs">🪷</span>
+            </div>
+        </section>
+
+        <!-- Bottom Subtle Timeline Progress Line inside Card -->
+        <div class="absolute bottom-3 left-6 right-6 h-[2.5px] bg-[#8e1624]/15 rounded-full overflow-hidden z-25 pointer-events-none">
+            <div id="inner-progress-bar" class="h-full bg-gradient-to-r from-[#8e1624] via-[#d49b27] to-[#8e1624] w-0 transition-none"></div>
+        </div>
+    </main>
+
+    <!-- =========================================================
+         EXTERNAL VIDEO PLAYER CONTROLS & SOOTHING ACOUSTIC / MP3 AUDIO BAR
+    ========================================================== -->
+    <footer id="controls-panel" class="w-full max-w-[430px] mt-2.5 px-3 py-2.5 rounded-2xl bg-[#2a040b]/90 backdrop-blur-md border border-amber-400/25 shadow-xl">
+        <!-- Scrubber & Time -->
+        <div class="flex items-center gap-2.5 mb-2">
+            <span id="time-current" class="text-[11px] font-mono text-amber-200/90 w-8">0:00</span>
+            <div class="relative flex-1 flex items-center">
+                <input id="scrubber" type="range" min="0" max="44" step="0.1" value="0" class="timeline-scrubber" aria-label="Video timeline scrubber">
+            </div>
+            <span class="text-[11px] font-mono text-amber-200/70 w-8 text-right">0:44</span>
+        </div>
+
+        <!-- Scene Quick-Jump Dots / Pills -->
+        <div class="grid grid-cols-5 gap-1 mb-2">
+            <button onclick="jumpToScene(0)" data-scene-btn="0" class="scene-pill py-1 rounded-lg text-[10px] font-medium bg-amber-400/25 text-amber-100 border border-amber-400/40 transition">1. ગણેશ</button>
+            <button onclick="jumpToScene(1)" data-scene-btn="1" class="scene-pill py-1 rounded-lg text-[10px] font-medium bg-white/5 text-amber-100/75 border border-white/10 hover:bg-white/10 transition">2. કાનુડો</button>
+            <button onclick="jumpToScene(2)" data-scene-btn="2" class="scene-pill py-1 rounded-lg text-[10px] font-medium bg-white/5 text-amber-100/75 border border-white/10 hover:bg-white/10 transition">3. સમય</button>
+            <button onclick="jumpToScene(3)" data-scene-btn="3" class="scene-pill py-1 rounded-lg text-[10px] font-medium bg-white/5 text-amber-100/75 border border-white/10 hover:bg-white/10 transition">4. સ્થળ</button>
+            <button onclick="jumpToScene(4)" data-scene-btn="4" class="scene-pill py-1 rounded-lg text-[10px] font-medium bg-white/5 text-amber-100/75 border border-white/10 hover:bg-white/10 transition">5. નિમંત્રક</button>
+        </div>
+
+        <!-- Primary Action Buttons & Soothing Audio Controls -->
+        <div class="flex items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1">
+                <!-- Play / Pause -->
+                <button id="play-pause-btn" onclick="togglePlay()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 text-[#3a040e] font-bold text-[11px] shadow-md active:scale-95 transition">
+                    <span id="play-icon">❚❚</span>
+                    <span id="play-label">Pause</span>
+                </button>
+
+                <!-- Replay -->
+                <button onclick="replayVideo()" class="px-2 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-amber-200 border border-amber-400/20 text-xs active:scale-95 transition" title="Replay from Start">
+                    ↻
+                </button>
+            </div>
+
+            <!-- Music On/Off Toggle -->
+            <button id="music-btn" onclick="toggleMusic()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#7c101d]/85 hover:bg-[#961525] text-amber-100 border border-amber-400/35 text-[11px] font-medium active:scale-95 transition" title="Mute / Unmute Music">
+                <span id="music-icon">🔇</span>
+                <span id="music-label">Music Off</span>
+            </button>
+
+            <!-- Custom MP3 File Picker (Fallback if ./music.mp3 is not in the same folder) -->
+            <button id="mp3-picker-btn" onclick="triggerMp3Picker()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-400/40 text-[10.5px] font-semibold active:scale-95 transition" title="Select your Kanha Soja Zara .mp3 file">
+                <span>♪ Select MP3</span>
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        /* =========================================================================
+           1. 44-SECOND VIDEO TIMELINE ENGINE & CURTAIN STATE
+        ========================================================================= */
+        const TOTAL_DURATION = 44.0; // seconds
+        const SCENE_WINDOWS = [
+            { id: 'scene-1', start: 0,  end: 8  },
+            { id: 'scene-2', start: 8,  end: 18 },
+            { id: 'scene-3', start: 18, end: 27 },
+            { id: 'scene-4', start: 27, end: 35 },
+            { id: 'scene-5', start: 35, end: 44 }
+        ];
+
+        let currentTime = 0;
+        let isPlaying = false;
+        let isCurtainOpened = false;
+        let lastFrameTimestamp = null;
+        let activeSceneIndex = 0;
+
+        const scrubber = document.getElementById('scrubber');
+        const timeCurrentEl = document.getElementById('time-current');
+        const innerProgressBar = document.getElementById('inner-progress-bar');
+        const playIconEl = document.getElementById('play-icon');
+        const playLabelEl = document.getElementById('play-label');
+        const sceneEls = SCENE_WINDOWS.map(s => document.getElementById(s.id));
+        const scenePills = document.querySelectorAll('.scene-pill');
+        const openingCurtain = document.getElementById('opening-curtain');
+
+        function formatTime(sec) {
+            const s = Math.floor(sec);
+            const mins = Math.floor(s / 60);
+            const rem = s % 60;
+            return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
+        }
+
+        function openInvitation(e) {
+            if (e) e.stopPropagation();
+            if (isCurtainOpened) return;
+            isCurtainOpened = true;
+            openingCurtain.classList.add('opened');
+
+            // Start timeline from 0:00
+            currentTime = 0;
+            activeSceneIndex = -1;
+            isPlaying = true;
+            lastFrameTimestamp = performance.now();
+            updateSceneDisplay(0);
+            syncPlayButtonUI();
+
+            // Start soothing acoustic harp/celesta or hosted ./music.mp3 on user gesture
+            if (!isMusicPlaying) {
+                toggleMusic();
+            }
+
+            // Soft celesta opening chime & petal burst
+            playSoftHarpChime(659.25); // E5
+            const rect = videoWrapper.getBoundingClientRect();
+            spawnPetalBurst(rect.width * 0.5, rect.height * 0.45, 28);
+        }
+
+        function updateSceneDisplay(time) {
+            let newIdx = SCENE_WINDOWS.findIndex(s => time >= s.start && time < s.end);
+            if (newIdx === -1) newIdx = SCENE_WINDOWS.length - 1;
+
+            if (newIdx !== activeSceneIndex) {
+                activeSceneIndex = newIdx;
+                sceneEls.forEach((el, idx) => {
+                    if (!el) return;
+                    if (idx === activeSceneIndex) {
+                        el.classList.add('active');
+                    } else {
+                        el.classList.remove('active');
+                    }
+                });
+
+                scenePills.forEach((pill, idx) => {
+                    if (idx === activeSceneIndex) {
+                        pill.className = 'scene-pill py-1 rounded-lg text-[10px] font-medium bg-amber-400/25 text-amber-100 border border-amber-400/40 transition';
+                    } else {
+                        pill.className = 'scene-pill py-1 rounded-lg text-[10px] font-medium bg-white/5 text-amber-100/75 border border-white/10 hover:bg-white/10 transition';
+                    }
+                });
+            }
+
+            scrubber.value = time.toFixed(1);
+            timeCurrentEl.textContent = formatTime(time);
+            const pct = Math.min(100, (time / TOTAL_DURATION) * 100);
+            innerProgressBar.style.width = `${pct}%`;
+        }
+
+        function tickTimeline(timestamp) {
+            if (!lastFrameTimestamp) lastFrameTimestamp = timestamp;
+            const delta = (timestamp - lastFrameTimestamp) / 1000;
+            lastFrameTimestamp = timestamp;
+
+            if (isPlaying) {
+                currentTime += delta;
+                if (currentTime >= TOTAL_DURATION) {
+                    currentTime = TOTAL_DURATION;
+                    isPlaying = false;
+                    syncPlayButtonUI();
+                }
+                updateSceneDisplay(currentTime);
+            }
+
+            requestAnimationFrame(tickTimeline);
+        }
+
+        function syncPlayButtonUI() {
+            if (isPlaying) {
+                playIconEl.textContent = '❚❚';
+                playLabelEl.textContent = 'Pause';
+            } else {
+                playIconEl.textContent = '▶';
+                playLabelEl.textContent = currentTime >= TOTAL_DURATION ? 'Replay' : 'Play';
+            }
+        }
+
+        function togglePlay() {
+            if (!isCurtainOpened) {
+                openInvitation();
+                return;
+            }
+            if (currentTime >= TOTAL_DURATION) {
+                currentTime = 0;
+                activeSceneIndex = -1;
+            }
+            isPlaying = !isPlaying;
+            lastFrameTimestamp = performance.now();
+            syncPlayButtonUI();
+        }
+
+        function replayVideo() {
+            if (!isCurtainOpened) {
+                isCurtainOpened = true;
+                openingCurtain.classList.add('opened');
+            }
+            currentTime = 0;
+            activeSceneIndex = -1;
+            isPlaying = true;
+            lastFrameTimestamp = performance.now();
+            updateSceneDisplay(0);
+            syncPlayButtonUI();
+        }
+
+        function jumpToScene(idx) {
+            if (!isCurtainOpened) {
+                isCurtainOpened = true;
+                openingCurtain.classList.add('opened');
+            }
+            currentTime = SCENE_WINDOWS[idx].start + 0.05;
+            activeSceneIndex = -1;
+            updateSceneDisplay(currentTime);
+            if (!isPlaying) {
+                isPlaying = true;
+                lastFrameTimestamp = performance.now();
+                syncPlayButtonUI();
+            }
+        }
+
+        scrubber.addEventListener('input', (e) => {
+            if (!isCurtainOpened) {
+                isCurtainOpened = true;
+                openingCurtain.classList.add('opened');
+            }
+            currentTime = parseFloat(e.target.value);
+            activeSceneIndex = -1;
+            updateSceneDisplay(currentTime);
+        });
+
+        function toggleRecordMode() {
+            document.body.classList.toggle('record-mode');
+            resizeCanvas();
+            if (document.body.classList.contains('record-mode')) {
+                isCurtainOpened = true;
+                openingCurtain.classList.add('opened');
+                replayVideo();
+            }
+        }
+
+        /* =========================================================================
+           2. RICH INTERACTIVE GESTURES (CRADLE, BAL KRISHNA, BLESSINGS, .ICS)
+        ========================================================================= */
+        let toastTimeout = null;
+        let blessingCount = 108;
+
+        const KRISHNA_BLESSINGS = [
+            "શ્રી કૃષ્ણ સદા સહાયતે • નવા મહેમાનને અનંત આશીર્વાદ 🦚",
+            "જય શ્રી કૃષ્ણ! દીક્ષિતા અને કેતનના જીવનમાં સદૈવ ખુશીઓ છલકાય 🌸",
+            "બાળ ગોપાળના આશીર્વાદથી આવનાર બાળક તંદુરસ્ત અને તેજસ્વી બને ✨"
+        ];
+        let krishnaBlessIdx = 0;
+
+        function showBlessingToast(message) {
+            const toast = document.getElementById('blessing-toast');
+            const toastText = document.getElementById('blessing-toast-text');
+            toastText.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3400);
+        }
+
+        function swingCradleInteractive(e) {
+            if (e) e.stopPropagation();
+            const basket = document.getElementById('cradle-basket');
+            basket.classList.remove('joyful');
+            void basket.offsetWidth;
+            basket.classList.add('joyful');
+
+            playSoftHarpChime(783.99); // G5 warm chime
+            showBlessingToast("પારણું ઝૂલે છે... નવા મહેમાનના આગમનની મીઠી વધામણી! 🪢🌸");
+
+            const rect = videoWrapper.getBoundingClientRect();
+            spawnPetalBurst(rect.width * 0.68, rect.height * 0.34, 22);
+
+            setTimeout(() => {
+                basket.classList.remove('joyful');
+            }, 1950);
+        }
+
+        function blessFromKrishna(e) {
+            if (e) e.stopPropagation();
+            const krishnaGroup = document.getElementById('interactive-krishna-group');
+            krishnaGroup.classList.remove('krishna-blessing-active');
+            void krishnaGroup.offsetWidth;
+            krishnaGroup.classList.add('krishna-blessing-active');
+
+            playAuspiciousHarpArpeggio();
+            showBlessingToast(KRISHNA_BLESSINGS[krishnaBlessIdx % KRISHNA_BLESSINGS.length]);
+            krishnaBlessIdx++;
+
+            const rect = videoWrapper.getBoundingClientRect();
+            spawnPetalBurst(rect.width * 0.32, rect.height * 0.36, 26);
+        }
+
+        function triggerGaneshaBlessing(e) {
+            if (e) e.stopPropagation();
+            playSoftHarpChime(587.33); // D5
+            showBlessingToast("|| શ્રી ગણેશાય નમઃ || વિઘ્નહર્તા દેવના મંગલ આશીર્વાદ 🙏✨");
+            const rect = videoWrapper.getBoundingClientRect();
+            spawnPetalBurst(rect.width * 0.5, rect.height * 0.36, 22);
+        }
+
+        function sendBlessingShower(e) {
+            if (e) e.stopPropagation();
+            blessingCount++;
+            const gujDigits = ['૦','૧','૨','૩','૪','૫','૬','૭','૮','૯'];
+            const gujNum = String(blessingCount).split('').map(d => gujDigits[parseInt(d)] || d).join('');
+            const counterEl = document.getElementById('blessing-counter');
+            if (counterEl) counterEl.textContent = gujNum;
+
+            playAuspiciousHarpArpeggio();
+            showBlessingToast("આપના સ્નેહભર્યા આશીર્વાદ બદલ જયસુર પરિવાર આભારી છે! 🙏💐");
+
+            const rect = videoWrapper.getBoundingClientRect();
+            spawnPetalBurst(rect.width * 0.5, rect.height * 0.55, 36);
+        }
+
+        function downloadICS(e) {
+            if (e) e.stopPropagation();
+            const icsContent = [
+                "BEGIN:VCALENDAR",
+                "VERSION:2.0",
+                "PRODID:-//Jaysur Family//Seemant Sanskar Invitation//GU",
+                "BEGIN:VEVENT",
+                "UID:seemant-sanskar-dixita-ketan-20270110@jaysurfamily.in",
+                "DTSTAMP:20261205T083000Z",
+                "DTSTART:20270110T080000",
+                "DTEND:20270110T130000",
+                "SUMMARY:સીમંત સંસ્કાર - દીક્ષિતા અને કેતન જયસુર (Seemant Sanskar)",
+                "DESCRIPTION:નાનકડા પગલાંની આહટ અને ખુશીઓની સોગાત... દીક્ષિતા અને કેતન જયસુરના સીમંત સંસ્કારના શુભ પ્રસંગે આપ સૌને સહપરિવાર પધારવા ભાવભર્યું આમંત્રણ છે. નિમંત્રક: સમસ્ત જયસુર પરિવાર. Google Maps: https://maps.app.goo.gl/KwRqmwxenpPmdPnB8",
+                "LOCATION:Shree Machu Kathiya Sai Suthar Sewa Trust Hall, B21, Rajeswari Society, Opp. Mouni Hotel, Isanpur, Ahmedabad, Gujarat 382443",
+                "URL:https://maps.app.goo.gl/KwRqmwxenpPmdPnB8",
+                "END:VEVENT",
+                "END:VCALENDAR"
+            ].join("\r\n");
+
+            const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "Seemant_Sanskar_Dixita_Ketan_Jaysur.ics";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showBlessingToast("કેલેન્ડર રિમાઇન્ડર (૧૦ જાન્યુઆરી, ૨૦૨૭) ડાઉનલોડ થયું 📅");
+        }
+
+        /* =========================================================================
+           3. MARIGOLD & ROSE PETAL PARTICLE SYSTEM + TAP-ANYWHERE BURSTS
+        ========================================================================= */
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        const videoWrapper = document.getElementById('video-wrapper');
+        let particles = [];
+
+        function resizeCanvas() {
+            const rect = videoWrapper.getBoundingClientRect();
+            canvas.width = rect.width * window.devicePixelRatio;
+            canvas.height = rect.height * window.devicePixelRatio;
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+        }
+
+        function createParticle(randomY = false, burstX = null, burstY = null) {
+            const rect = videoWrapper.getBoundingClientRect();
+            const isBurst = burstX !== null && burstY !== null;
+            const isPetal = isBurst ? true : Math.random() > 0.32;
+            const petalColors = ['#ff9f1c', '#ffbf69', '#f77f00', '#e63946', '#d90429', '#ffd166'];
+            const angle = Math.random() * Math.PI * 2;
+            const burstSpeed = 1.5 + Math.random() * 3.8;
+
+            return {
+                x: isBurst ? burstX : Math.random() * rect.width,
+                y: isBurst ? burstY : (randomY ? Math.random() * rect.height : -15),
+                vx: isBurst ? Math.cos(angle) * burstSpeed : 0,
+                vy: isBurst ? (Math.sin(angle) * burstSpeed - 1.2) : (isPetal ? (0.45 + Math.random() * 0.65) : (0.25 + Math.random() * 0.4)),
+                size: isPetal ? (4.2 + Math.random() * 4.5) : (1.5 + Math.random() * 2.2),
+                swayAmp: 0.4 + Math.random() * 0.8,
+                swayPhase: Math.random() * Math.PI * 2,
+                rotation: Math.random() * Math.PI * 2,
+                rotSpeed: (Math.random() - 0.5) * 0.06,
+                isPetal,
+                isBurst,
+                life: isBurst ? 1.0 : 999,
+                color: isPetal ? petalColors[Math.floor(Math.random() * petalColors.length)] : '#f7d06b',
+                alpha: isPetal ? (0.65 + Math.random() * 0.32) : (0.45 + Math.random() * 0.45)
+            };
+        }
+
+        function spawnPetalBurst(x, y, count = 20) {
+            for (let i = 0; i < count; i++) {
+                particles.push(createParticle(false, x, y));
+            }
+        }
+
+        videoWrapper.addEventListener('pointerdown', (e) => {
+            if (!isCurtainOpened) return;
+            const rect = videoWrapper.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            spawnPetalBurst(x, y, 18);
+        });
+
+        function initParticles() {
+            resizeCanvas();
+            particles = [];
+            for (let i = 0; i < 38; i++) {
+                particles.push(createParticle(true));
+            }
+        }
+
+        function renderParticles() {
+            const rect = videoWrapper.getBoundingClientRect();
+            ctx.clearRect(0, 0, rect.width, rect.height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                if (p.isBurst) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.08;
+                    p.vx *= 0.97;
+                    p.rotation += p.rotSpeed * 1.6;
+                    p.life -= 0.016;
+                    if (p.life <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                } else {
+                    p.y += p.vy;
+                    p.swayPhase += 0.025;
+                    p.x += Math.sin(p.swayPhase) * p.swayAmp;
+                    p.rotation += p.rotSpeed;
+
+                    if (p.y > rect.height + 20) {
+                        particles[i] = createParticle(false);
+                    }
+                }
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation);
+                ctx.globalAlpha = p.isBurst ? Math.max(0, p.alpha * p.life) : p.alpha;
+
+                if (p.isPetal) {
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.size, p.size * 0.58, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            requestAnimationFrame(renderParticles);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        /* =========================================================================
+           4. DEDICATED MP3 BACKGROUND MUSIC ENGINE (Kanha Soja Zara)
+        ========================================================================= */
+        const realMp3Player = document.getElementById('real-mp3-player');
+        realMp3Player.src = './music.mp3';
+
+        let audioCtx = null;
+        let dryGain = null;
+        let wetReverbGain = null;
+        let convolverNode = null;
+        let isMusicPlaying = false;
+
+        // Verify if ./music.mp3 is present next to index.html
+        function probeHostedMusicMp3() {
+            fetch('./music.mp3', { method: 'HEAD' })
+                .then((res) => {
+                    if (res.ok) {
+                        document.getElementById('curtain-audio-hint').textContent = '🎶 "કાન્હા સોજા ઝરા" મધુર સંગીત સાથે આમંત્રણ';
+                        document.getElementById('mp3-picker-btn').classList.add('hidden');
+                    } else {
+                        document.getElementById('curtain-audio-hint').textContent = '🎶 નીચે "♪ Select MP3" પરથી તમારું ગીત પસંદ કરો';
+                    }
+                })
+                .catch(() => {
+                    document.getElementById('curtain-audio-hint').textContent = '🎶 નીચે "♪ Select MP3" પરથી તમારું ગીત પસંદ કરો';
+                });
+        }
+
+        function triggerMp3Picker() {
+            document.getElementById('mp3-file-input').click();
+        }
+
+        function handleCustomMp3Upload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const objectUrl = URL.createObjectURL(file);
+            realMp3Player.src = objectUrl;
+            document.getElementById('curtain-audio-hint').textContent = `🎶 ${file.name}`;
+            showBlessingToast(`લોડ થયું: ${file.name} 🎵`);
+
+            if (!isMusicPlaying) {
+                toggleMusic();
+            } else {
+                realMp3Player.volume = 0.92;
+                realMp3Player.play().catch(() => {});
+            }
+        }
+
+        function createConcertHallReverb(ctx) {
+            const sampleRate = ctx.sampleRate;
+            const length = Math.floor(sampleRate * 2.0);
+            const impulse = ctx.createBuffer(2, length, sampleRate);
+            for (let ch = 0; ch < 2; ch++) {
+                const channelData = impulse.getChannelData(ch);
+                for (let i = 0; i < length; i++) {
+                    const decay = Math.pow(1 - i / length, 2.6);
+                    channelData[i] = (Math.random() * 2 - 1) * decay;
+                }
+            }
+            const convolver = ctx.createConvolver();
+            convolver.buffer = impulse;
+            return convolver;
+        }
+
+        function ensureAcousticContext() {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioCtx();
+
+                const masterGain = audioCtx.createGain();
+                masterGain.gain.value = 0.7;
+                masterGain.connect(audioCtx.destination);
+
+                dryGain = audioCtx.createGain();
+                dryGain.gain.value = 0.72;
+                dryGain.connect(masterGain);
+
+                convolverNode = createConcertHallReverb(audioCtx);
+                wetReverbGain = audioCtx.createGain();
+                wetReverbGain.gain.value = 0.32;
+                convolverNode.connect(wetReverbGain);
+                wetReverbGain.connect(masterGain);
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Gentle interactive harp/celesta chime for cradle & Ganesha taps
+        function playSoftHarpChime(baseFreq = 659.25) {
+            ensureAcousticContext();
+            const now = audioCtx.currentTime;
+            [baseFreq, baseFreq * 1.25].forEach((f, idx) => {
+                const t = now + idx * 0.08;
+                const osc = audioCtx.createOscillator();
+                const filter = audioCtx.createBiquadFilter();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(f, t);
+
+                filter.type = 'lowpass';
+                filter.frequency.value = 1800;
+
+                gain.gain.setValueAtTime(0.0001, t);
+                gain.gain.linearRampToValueAtTime(0.055, t + 0.035);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(dryGain);
+                gain.connect(convolverNode);
+
+                osc.start(t);
+                osc.stop(t + 2.3);
+            });
+        }
+
+        // Warm ascending harp arpeggio when tapping Bal Krishna or Send Blessings
+        function playAuspiciousHarpArpeggio() {
+            ensureAcousticContext();
+            const now = audioCtx.currentTime;
+            const chord = [293.66, 369.99, 440.00, 493.88, 587.33];
+            chord.forEach((freq, i) => {
+                const t = now + i * 0.11;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, t);
+
+                gain.gain.setValueAtTime(0.0001, t);
+                gain.gain.linearRampToValueAtTime(0.048, t + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t + 2.0);
+
+                osc.connect(gain);
+                gain.connect(dryGain);
+                gain.connect(convolverNode);
+
+                osc.start(t);
+                osc.stop(t + 2.1);
+            });
+        }
+
+        function toggleMusic() {
+            const musicIcon = document.getElementById('music-icon');
+            const musicLabel = document.getElementById('music-label');
+
+            if (!isMusicPlaying) {
+                realMp3Player.volume = 0.92;
+                realMp3Player.play()
+                    .then(() => {
+                        isMusicPlaying = true;
+                        musicIcon.textContent = '🎶';
+                        musicLabel.textContent = 'Music On';
+                    })
+                    .catch(() => {
+                        isMusicPlaying = false;
+                        musicIcon.textContent = '🔇';
+                        musicLabel.textContent = 'Select MP3';
+                        showBlessingToast("તમારું MP3 ગીત ચલાવવા નીચે '♪ Select MP3' દબાવો 🎵");
+                    });
+            } else {
+                isMusicPlaying = false;
+                realMp3Player.pause();
+                musicIcon.textContent = '🔇';
+                musicLabel.textContent = 'Music Off';
+            }
+        }
+
+        // Start particle canvas, timeline loop, and check for ./music.mp3 on load
+        window.onload = function () {
+            probeHostedMusicMp3();
+            initParticles();
+            renderParticles();
+            updateSceneDisplay(0);
+            syncPlayButtonUI();
+            requestAnimationFrame(tickTimeline);
+        };
+    </script>
+</body>
+</html>
