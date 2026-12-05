@@ -55,9 +55,9 @@
         /* 9:16 Vertical Video Stage */
         #video-wrapper {
             position: relative;
-            width: min(94vw, calc((100dvh - 148px) * 9 / 16));
+            width: min(94vw, calc(96dvh * 9 / 16));
             aspect-ratio: 9 / 16;
-            max-width: 430px;
+            max-width: 440px;
             border-radius: 22px;
             overflow: hidden;
             box-shadow:
@@ -387,33 +387,9 @@
             opacity: 1;
             transform: translateX(-50%) translateY(0);
         }
-
-        /* Custom Range Scrubber */
-        input[type="range"].timeline-scrubber {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 6px;
-            background: rgba(255, 250, 240, 0.2);
-            border-radius: 999px;
-            outline: none;
-            cursor: pointer;
-        }
-
-        input[type="range"].timeline-scrubber::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            background: #f7d06b;
-            border: 2px solid #5c0914;
-            box-shadow: 0 0 8px rgba(247, 208, 107, 0.8);
-            cursor: pointer;
-        }
     </style>
 </head>
-<body class="py-2 px-3">
+<body class="p-2">
 
     <!-- Hidden HTML5 Audio Element (Auto-loads ./music.mp3 if hosted in same folder, or loads user's custom MP3) -->
     <audio id="real-mp3-player" loop preload="auto"></audio>
@@ -423,16 +399,6 @@
     <button id="exit-record-btn" onclick="toggleRecordMode()" title="Exit Clean Screen-Record Mode">
         <span>✕</span> Exit Clean Mode
     </button>
-
-    <!-- Compact Top Title & Record Mode Quick Button (Hidden in Record Mode) -->
-    <div id="top-header" class="w-full max-w-[430px] flex items-center justify-between mb-1.5 px-1">
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] bg-amber-500/15 border border-amber-400/30 text-amber-200 font-medium">
-            <span>🪷</span> સીમંત સંસ્કાર • જયસુર પરિવાર
-        </span>
-        <button onclick="toggleRecordMode()" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#8e1624] hover:bg-[#a61c2c] text-amber-100 border border-amber-400/40 text-[11px] font-semibold shadow-sm active:scale-95 transition" title="Hide all controls for clean screen-recording">
-            <span>⏺</span> Record View
-        </button>
-    </div>
 
     <!-- 9:16 VERTICAL VIDEO VIEWPORT -->
     <main id="video-wrapper" aria-label="Seemant Sanskar Interactive Video Invitation">
@@ -1000,62 +966,7 @@
                 <span class="text-xs">🪷</span>
             </div>
         </section>
-
-        <!-- Bottom Subtle Timeline Progress Line inside Card -->
-        <div class="absolute bottom-3 left-6 right-6 h-[2.5px] bg-[#8e1624]/15 rounded-full overflow-hidden z-25 pointer-events-none">
-            <div id="inner-progress-bar" class="h-full bg-gradient-to-r from-[#8e1624] via-[#d49b27] to-[#8e1624] w-0 transition-none"></div>
-        </div>
     </main>
-
-    <!-- =========================================================
-         EXTERNAL VIDEO PLAYER CONTROLS & SOOTHING ACOUSTIC / MP3 AUDIO BAR
-    ========================================================== -->
-    <footer id="controls-panel" class="w-full max-w-[430px] mt-2.5 px-3 py-2.5 rounded-2xl bg-[#2a040b]/90 backdrop-blur-md border border-amber-400/25 shadow-xl">
-        <!-- Scrubber & Time -->
-        <div class="flex items-center gap-2.5 mb-2">
-            <span id="time-current" class="text-[11px] font-mono text-amber-200/90 w-8">0:00</span>
-            <div class="relative flex-1 flex items-center">
-                <input id="scrubber" type="range" min="0" max="44" step="0.1" value="0" class="timeline-scrubber" aria-label="Video timeline scrubber">
-            </div>
-            <span class="text-[11px] font-mono text-amber-200/70 w-8 text-right">0:44</span>
-        </div>
-
-        <!-- Scene Quick-Jump Dots / Pills -->
-        <div class="grid grid-cols-5 gap-1 mb-2">
-            <button onclick="jumpToScene(0)" data-scene-btn="0" class="scene-pill py-1 rounded-lg text-[10px] font-medium bg-amber-400/25 text-amber-100 border border-amber-400/40 transition">1. ગણેશ</button>
-            <button onclick="jumpToScene(1)" data-scene-btn="1" class="scene-pill py-1 rounded-lg text-[10px] font-medium bg-white/5 text-amber-100/75 border border-white/10 hover:bg-white/10 transition">2. કાનુડો</button>
-            <button onclick="jumpToScene(2)" data-scene-btn="2" class="scene-pill py-1 rounded-lg text-[10px] font-medium bg-white/5 text-amber-100/75 border border-white/10 hover:bg-white/10 transition">3. સમય</button>
-            <button onclick="jumpToScene(3)" data-scene-btn="3" class="scene-pill py-1 rounded-lg text-[10px] font-medium bg-white/5 text-amber-100/75 border border-white/10 hover:bg-white/10 transition">4. સ્થળ</button>
-            <button onclick="jumpToScene(4)" data-scene-btn="4" class="scene-pill py-1 rounded-lg text-[10px] font-medium bg-white/5 text-amber-100/75 border border-white/10 hover:bg-white/10 transition">5. નિમંત્રક</button>
-        </div>
-
-        <!-- Primary Action Buttons & Soothing Audio Controls -->
-        <div class="flex items-center justify-between gap-1.5">
-            <div class="flex items-center gap-1">
-                <!-- Play / Pause -->
-                <button id="play-pause-btn" onclick="togglePlay()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 text-[#3a040e] font-bold text-[11px] shadow-md active:scale-95 transition">
-                    <span id="play-icon">❚❚</span>
-                    <span id="play-label">Pause</span>
-                </button>
-
-                <!-- Replay -->
-                <button onclick="replayVideo()" class="px-2 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-amber-200 border border-amber-400/20 text-xs active:scale-95 transition" title="Replay from Start">
-                    ↻
-                </button>
-            </div>
-
-            <!-- Music On/Off Toggle -->
-            <button id="music-btn" onclick="toggleMusic()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#7c101d]/85 hover:bg-[#961525] text-amber-100 border border-amber-400/35 text-[11px] font-medium active:scale-95 transition" title="Mute / Unmute Music">
-                <span id="music-icon">🔇</span>
-                <span id="music-label">Music Off</span>
-            </button>
-
-            <!-- Custom MP3 File Picker (Fallback if ./music.mp3 is not in the same folder) -->
-            <button id="mp3-picker-btn" onclick="triggerMp3Picker()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-400/40 text-[10.5px] font-semibold active:scale-95 transition" title="Select your Kanha Soja Zara .mp3 file">
-                <span>♪ Select MP3</span>
-            </button>
-        </div>
-    </footer>
 
     <script>
         /* =========================================================================
@@ -1076,21 +987,10 @@
         let lastFrameTimestamp = null;
         let activeSceneIndex = 0;
 
-        const scrubber = document.getElementById('scrubber');
-        const timeCurrentEl = document.getElementById('time-current');
-        const innerProgressBar = document.getElementById('inner-progress-bar');
         const playIconEl = document.getElementById('play-icon');
         const playLabelEl = document.getElementById('play-label');
         const sceneEls = SCENE_WINDOWS.map(s => document.getElementById(s.id));
-        const scenePills = document.querySelectorAll('.scene-pill');
         const openingCurtain = document.getElementById('opening-curtain');
-
-        function formatTime(sec) {
-            const s = Math.floor(sec);
-            const mins = Math.floor(s / 60);
-            const rem = s % 60;
-            return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
-        }
 
         function openInvitation(e) {
             if (e) e.stopPropagation();
@@ -1131,20 +1031,7 @@
                         el.classList.remove('active');
                     }
                 });
-
-                scenePills.forEach((pill, idx) => {
-                    if (idx === activeSceneIndex) {
-                        pill.className = 'scene-pill py-1 rounded-lg text-[10px] font-medium bg-amber-400/25 text-amber-100 border border-amber-400/40 transition';
-                    } else {
-                        pill.className = 'scene-pill py-1 rounded-lg text-[10px] font-medium bg-white/5 text-amber-100/75 border border-white/10 hover:bg-white/10 transition';
-                    }
-                });
             }
-
-            scrubber.value = time.toFixed(1);
-            timeCurrentEl.textContent = formatTime(time);
-            const pct = Math.min(100, (time / TOTAL_DURATION) * 100);
-            innerProgressBar.style.width = `${pct}%`;
         }
 
         function tickTimeline(timestamp) {
@@ -1166,6 +1053,7 @@
         }
 
         function syncPlayButtonUI() {
+            if (!playIconEl || !playLabelEl) return;
             if (isPlaying) {
                 playIconEl.textContent = '❚❚';
                 playLabelEl.textContent = 'Pause';
@@ -1216,16 +1104,6 @@
                 syncPlayButtonUI();
             }
         }
-
-        scrubber.addEventListener('input', (e) => {
-            if (!isCurtainOpened) {
-                isCurtainOpened = true;
-                openingCurtain.classList.add('opened');
-            }
-            currentTime = parseFloat(e.target.value);
-            activeSceneIndex = -1;
-            updateSceneDisplay(currentTime);
-        });
 
         function toggleRecordMode() {
             document.body.classList.toggle('record-mode');
@@ -1481,16 +1359,14 @@
         function probeHostedMusicMp3() {
             fetch('./music.mp3', { method: 'HEAD' })
                 .then((res) => {
-                    if (res.ok) {
-                        document.getElementById('curtain-audio-hint').textContent = '🎶 "કાન્હા સોજા ઝરા" મધુર સંગીત સાથે આમંત્રણ';
-                        document.getElementById('mp3-picker-btn').classList.add('hidden');
-                    } else {
-                        document.getElementById('curtain-audio-hint').textContent = '🎶 નીચે "♪ Select MP3" પરથી તમારું ગીત પસંદ કરો';
+                    const hintEl = document.getElementById('curtain-audio-hint');
+                    if (hintEl) {
+                        hintEl.textContent = res.ok
+                            ? '🎶 "કાન્હા સોજા ઝરા" મધુર સંગીત સાથે આમંત્રણ'
+                            : '🎶 મધુર કૃષ્ણ સંગીત સાથે આમંત્રણ';
                     }
                 })
-                .catch(() => {
-                    document.getElementById('curtain-audio-hint').textContent = '🎶 નીચે "♪ Select MP3" પરથી તમારું ગીત પસંદ કરો';
-                });
+                .catch(() => {});
         }
 
         function triggerMp3Picker() {
@@ -1619,20 +1495,19 @@
                 realMp3Player.play()
                     .then(() => {
                         isMusicPlaying = true;
-                        musicIcon.textContent = '🎶';
-                        musicLabel.textContent = 'Music On';
+                        if (musicIcon) musicIcon.textContent = '🎶';
+                        if (musicLabel) musicLabel.textContent = 'Music On';
                     })
                     .catch(() => {
                         isMusicPlaying = false;
-                        musicIcon.textContent = '🔇';
-                        musicLabel.textContent = 'Select MP3';
-                        showBlessingToast("તમારું MP3 ગીત ચલાવવા નીચે '♪ Select MP3' દબાવો 🎵");
+                        if (musicIcon) musicIcon.textContent = '🔇';
+                        if (musicLabel) musicLabel.textContent = 'Music Off';
                     });
             } else {
                 isMusicPlaying = false;
                 realMp3Player.pause();
-                musicIcon.textContent = '🔇';
-                musicLabel.textContent = 'Music Off';
+                if (musicIcon) musicIcon.textContent = '🔇';
+                if (musicLabel) musicLabel.textContent = 'Music Off';
             }
         }
 
