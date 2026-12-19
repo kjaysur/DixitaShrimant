@@ -387,12 +387,147 @@
             opacity: 1;
             transform: translateX(-50%) translateY(0);
         }
+
+        /* Translucent Double-Tap Seek Feedback Overlay (No permanent buttons) */
+        .seek-ripple {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%) scale(0.82);
+            width: 82px;
+            height: 82px;
+            border-radius: 999px;
+            background: rgba(45, 3, 9, 0.72);
+            backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(247, 208, 107, 0.75);
+            color: #ffe28a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            z-index: 40;
+            pointer-events: none;
+            opacity: 0;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+            transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .seek-ripple.left {
+            left: 14px;
+        }
+
+        .seek-ripple.right {
+            right: 14px;
+        }
+
+        .seek-ripple.show {
+            opacity: 1;
+            transform: translateY(-50%) scale(1);
+        }
+
+        /* Sleek Minimal Bottom Seek Bar Inside Invitation Card */
+        #video-seek-container {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 14px;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(45, 3, 9, 0.58);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(247, 208, 107, 0.45);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        #video-seek-container.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #seek-bar {
+            -webkit-appearance: none;
+            appearance: none;
+            flex: 1;
+            height: 4px;
+            border-radius: 999px;
+            background: linear-gradient(
+                to right,
+                #f7d06b 0%,
+                #f7d06b var(--progress, 0%),
+                rgba(255, 250, 240, 0.3) var(--progress, 0%),
+                rgba(255, 250, 240, 0.3) 100%
+            );
+            outline: none;
+            cursor: pointer;
+        }
+
+        #seek-bar::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ffe28a;
+            border: 2px solid #6b0f1a;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+            cursor: pointer;
+        }
+
+        #seek-bar::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ffe28a;
+            border: 2px solid #6b0f1a;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+            cursor: pointer;
+        }
+
+        .seek-time {
+            font-size: 10px;
+            font-weight: 600;
+            color: #ffe28a;
+            font-variant-numeric: tabular-nums;
+            min-width: 28px;
+            text-align: center;
+        }
+
+        .seek-play-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            background: rgba(247, 208, 107, 0.22);
+            border: 1px solid rgba(247, 208, 107, 0.65);
+            color: #ffe28a;
+            font-size: 10px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+
+        .seek-play-btn:hover {
+            background: rgba(247, 208, 107, 0.35);
+        }
+
+        .seek-play-btn:active {
+            transform: scale(0.92);
+        }
     </style>
 </head>
 <body class="p-2">
 
     <!-- Hidden HTML5 Audio Element (Auto-loads ./music.mp3 if hosted in same folder, or loads user's custom MP3) -->
-    <audio id="real-mp3-player" loop preload="auto"></audio>
+    <audio id="real-mp3-player" preload="auto"></audio>
     <input type="file" id="mp3-file-input" accept="audio/*" class="hidden" onchange="handleCustomMp3Upload(event)">
 
     <!-- Subtle Exit Button when in Clean Record Mode -->
@@ -460,6 +595,16 @@
         <!-- Floating Interactive Blessing Toast -->
         <div id="blessing-toast">
             <p id="blessing-toast-text" class="font-guj-serif font-bold text-xs sm:text-sm text-[#ffe28a] leading-snug"></p>
+        </div>
+
+        <!-- Minimal Bottom Seek Bar (Shown after opening curtain) -->
+        <div id="video-seek-container" onclick="event.stopPropagation()">
+            <button id="seek-play-btn" class="seek-play-btn" onclick="togglePlay()" aria-label="Play or Pause invitation" title="Play / Pause">
+                <span id="play-icon">❚❚</span>
+            </button>
+            <span id="seek-current-time" class="seek-time">0:00</span>
+            <input id="seek-bar" type="range" min="0" max="44" step="0.1" value="0" aria-label="Seek invitation timeline">
+            <span class="seek-time">0:44</span>
         </div>
 
         <!-- Subtle Background Mandala Watermark -->
@@ -935,14 +1080,11 @@
 
                 <div class="space-y-1">
                     <p class="font-guj-serif font-extrabold text-[#7c101d] text-sm sm:text-base leading-snug">
-                        શ્રી મચ્છુ કઠિયા સઇ સુથાર સેવા ટ્રસ્ટ હોલ
+                        સ્ટેન્ઝા એપાર્ટમેન્ટ
                     </p>
-                    <p class="font-sans font-bold text-[#5e0913] text-xs sm:text-[13px] leading-snug">
-                        Shree Machu Kathiya Sai Suthar Sewa Trust Hall
-                    </p>
-                    <p class="font-sans font-medium text-[#3b0c12]/90 text-[11px] sm:text-xs leading-relaxed pt-0.5">
-                        B21, Rajeswari Society, Opp. Mouni Hotel,<br>
-                        Isanpur, Ahmedabad, Gujarat 382443
+                    <p class="font-guj-sans font-medium text-[#3b0c12]/90 text-[11.5px] sm:text-xs leading-relaxed pt-0.5">
+                        બી-૨૦૧, સ્ટેન્ઝા એપાર્ટમેન્ટ, સિદ્ધેશ્વર બંગલોઝ પાસે,<br>
+                        સ્ટેન્ઝા રોડ, શેલા, અમદાવાદ-૩૮૦૦૫૮
                     </p>
                 </div>
 
@@ -955,7 +1097,7 @@
 
                 <!-- Google Maps & Calendar Action Buttons (Hidden in Record Mode) -->
                 <div class="record-hide pt-0.5 flex flex-wrap items-center justify-center gap-2">
-                    <a href="https://maps.app.goo.gl/KwRqmwxenpPmdPnB8"
+                    <a href="https://maps.app.goo.gl/MrSwH7M32YHBnnhD8"
                        target="_blank"
                        rel="noopener noreferrer"
                        onclick="event.stopPropagation()"
@@ -1055,12 +1197,58 @@
         const playLabelEl = document.getElementById('play-label');
         const sceneEls = SCENE_WINDOWS.map(s => document.getElementById(s.id));
         const openingCurtain = document.getElementById('opening-curtain');
+        const seekContainer = document.getElementById('video-seek-container');
+        const seekBar = document.getElementById('seek-bar');
+        const seekCurrentTimeEl = document.getElementById('seek-current-time');
+        let isDraggingSeek = false;
+
+        function formatTime(sec) {
+            const s = Math.max(0, Math.floor(sec));
+            const m = Math.floor(s / 60);
+            const r = s % 60;
+            return `${m}:${r < 10 ? '0' : ''}${r}`;
+        }
+
+        function syncSeekBarUI(time) {
+            if (!seekBar || !seekCurrentTimeEl) return;
+            const pct = Math.max(0, Math.min(100, (time / TOTAL_DURATION) * 100));
+            seekBar.value = time.toFixed(1);
+            seekBar.style.setProperty('--progress', `${pct}%`);
+            seekCurrentTimeEl.textContent = formatTime(time);
+        }
+
+        if (seekBar) {
+            seekBar.addEventListener('pointerdown', (e) => {
+                e.stopPropagation();
+                isDraggingSeek = true;
+            });
+            seekBar.addEventListener('input', (e) => {
+                e.stopPropagation();
+                const targetTime = parseFloat(seekBar.value);
+                currentTime = Math.max(0, Math.min(TOTAL_DURATION, targetTime));
+                activeSceneIndex = -1;
+                updateSceneDisplay(currentTime);
+                syncSeekBarUI(currentTime);
+            });
+            const endSeekDrag = () => {
+                if (!isDraggingSeek) return;
+                isDraggingSeek = false;
+                if (currentTime < TOTAL_DURATION && !isPlaying) {
+                    isPlaying = true;
+                    lastFrameTimestamp = performance.now();
+                    syncPlayButtonUI();
+                }
+            };
+            seekBar.addEventListener('pointerup', endSeekDrag);
+            seekBar.addEventListener('change', endSeekDrag);
+        }
 
         function openInvitation(e) {
             if (e) e.stopPropagation();
             if (isCurtainOpened) return;
             isCurtainOpened = true;
             openingCurtain.classList.add('opened');
+            if (seekContainer) seekContainer.classList.add('visible');
 
             // Start timeline from 0:00
             currentTime = 0;
@@ -1068,6 +1256,7 @@
             isPlaying = true;
             lastFrameTimestamp = performance.now();
             updateSceneDisplay(0);
+            syncSeekBarUI(0);
             syncPlayButtonUI();
 
             // Start soothing acoustic harp/celesta or hosted ./music.mp3 on user gesture
@@ -1108,22 +1297,34 @@
                 if (currentTime >= TOTAL_DURATION) {
                     currentTime = TOTAL_DURATION;
                     isPlaying = false;
+                    // Stop background music automatically when the invitation ends
+                    if (realMp3Player) {
+                        realMp3Player.pause();
+                        realMp3Player.currentTime = 0;
+                    }
+                    isMusicPlaying = false;
+                    syncSeekBarUI(currentTime);
                     syncPlayButtonUI();
                 }
                 updateSceneDisplay(currentTime);
+                if (!isDraggingSeek) {
+                    syncSeekBarUI(currentTime);
+                }
             }
 
             requestAnimationFrame(tickTimeline);
         }
 
         function syncPlayButtonUI() {
-            if (!playIconEl || !playLabelEl) return;
-            if (isPlaying) {
-                playIconEl.textContent = '❚❚';
-                playLabelEl.textContent = 'Pause';
-            } else {
-                playIconEl.textContent = '▶';
-                playLabelEl.textContent = currentTime >= TOTAL_DURATION ? 'Replay' : 'Play';
+            const seekPlayBtn = document.getElementById('seek-play-btn');
+            if (playIconEl) {
+                playIconEl.textContent = isPlaying ? '❚❚' : '▶';
+            }
+            if (playLabelEl) {
+                playLabelEl.textContent = isPlaying ? 'Pause' : (currentTime >= TOTAL_DURATION ? 'Replay' : 'Play');
+            }
+            if (seekPlayBtn) {
+                seekPlayBtn.setAttribute('aria-label', isPlaying ? 'Pause invitation' : 'Play invitation');
             }
         }
 
@@ -1135,9 +1336,27 @@
             if (currentTime >= TOTAL_DURATION) {
                 currentTime = 0;
                 activeSceneIndex = -1;
+                if (realMp3Player) {
+                    realMp3Player.currentTime = 0;
+                }
+                syncSeekBarUI(0);
             }
             isPlaying = !isPlaying;
             lastFrameTimestamp = performance.now();
+
+            // Sync background music with Pause / Play
+            if (isPlaying) {
+                if (realMp3Player && realMp3Player.src) {
+                    realMp3Player.play().catch(() => {});
+                    isMusicPlaying = true;
+                }
+            } else {
+                if (realMp3Player) {
+                    realMp3Player.pause();
+                }
+                isMusicPlaying = false;
+            }
+
             syncPlayButtonUI();
         }
 
@@ -1166,6 +1385,35 @@
                 isPlaying = true;
                 lastFrameTimestamp = performance.now();
                 syncPlayButtonUI();
+            }
+        }
+
+        let seekRippleTimers = { left: null, right: null };
+
+        function seekRelative(deltaSeconds) {
+            if (!isCurtainOpened) return;
+            currentTime = Math.max(0, Math.min(TOTAL_DURATION, currentTime + deltaSeconds));
+            activeSceneIndex = -1;
+            updateSceneDisplay(currentTime);
+
+            // Resume playback smoothly if user seeks back from the end
+            if (currentTime < TOTAL_DURATION && !isPlaying) {
+                isPlaying = true;
+                lastFrameTimestamp = performance.now();
+                syncPlayButtonUI();
+            }
+
+            // Show subtle translucent ripple feedback
+            const side = deltaSeconds < 0 ? 'left' : 'right';
+            const rippleEl = document.getElementById(side === 'left' ? 'seek-ripple-left' : 'seek-ripple-right');
+            if (rippleEl) {
+                rippleEl.classList.remove('show');
+                void rippleEl.offsetWidth;
+                rippleEl.classList.add('show');
+                clearTimeout(seekRippleTimers[side]);
+                seekRippleTimers[side] = setTimeout(() => {
+                    rippleEl.classList.remove('show');
+                }, 650);
             }
         }
 
@@ -1271,9 +1519,9 @@
                 "DTSTART:20270110T080000",
                 "DTEND:20270110T130000",
                 "SUMMARY:સીમંત સંસ્કાર - દીક્ષિતા અને કેતન જયસુર (Seemant Sanskar)",
-                "DESCRIPTION:નાનકડા પગલાંની આહટ અને ખુશીઓની સોગાત... દીક્ષિતા અને કેતન જયસુરના સીમંત સંસ્કારના શુભ પ્રસંગે આપ સૌને સહપરિવાર પધારવા ભાવભર્યું આમંત્રણ છે. નિમંત્રક: શ્રી રાજેશકુમાર ધીરજલાલ જયસુર તથા જયસુર પરિવાર. Google Maps: https://maps.app.goo.gl/KwRqmwxenpPmdPnB8",
-                "LOCATION:Shree Machu Kathiya Sai Suthar Sewa Trust Hall, B21, Rajeswari Society, Opp. Mouni Hotel, Isanpur, Ahmedabad, Gujarat 382443",
-                "URL:https://maps.app.goo.gl/KwRqmwxenpPmdPnB8",
+                "DESCRIPTION:નાનકડા પગલાંની આહટ અને ખુશીઓની સોગાત... દીક્ષિતા અને કેતન જયસુરના સીમંત સંસ્કારના શુભ પ્રસંગે આપ સૌને સહપરિવાર પધારવા ભાવભર્યું આમંત્રણ છે. નિમંત્રક: શ્રી રાજેશકુમાર ધીરજલાલ જયસુર તથા જયસુર પરિવાર. Google Maps: https://maps.app.goo.gl/MrSwH7M32YHBnnhD8",
+                "LOCATION:B-201, Stanza Apartment, Near Siddheshwar Bungalows, Stanza Road, Shela, Ahmedabad - 380058",
+                "URL:https://maps.app.goo.gl/MrSwH7M32YHBnnhD8",
                 "END:VEVENT",
                 "END:VCALENDAR"
             ].join("\r\n");
@@ -1338,6 +1586,9 @@
                 particles.push(createParticle(false, x, y));
             }
         }
+
+        let lastTapTime = 0;
+        let lastTapSide = null;
 
         videoWrapper.addEventListener('pointerdown', (e) => {
             if (!isCurtainOpened) return;
