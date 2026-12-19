@@ -1229,13 +1229,25 @@
                 activeSceneIndex = -1;
                 updateSceneDisplay(currentTime);
                 syncSeekBarUI(currentTime);
+
+                // Sync background audio position if loaded
+                if (realMp3Player && realMp3Player.duration) {
+                    realMp3Player.currentTime = Math.min(currentTime, realMp3Player.duration - 0.1);
+                }
             });
             const endSeekDrag = () => {
                 if (!isDraggingSeek) return;
                 isDraggingSeek = false;
-                if (currentTime < TOTAL_DURATION && !isPlaying) {
+                if (currentTime < TOTAL_DURATION) {
                     isPlaying = true;
                     lastFrameTimestamp = performance.now();
+                    if (realMp3Player && realMp3Player.src) {
+                        if (realMp3Player.duration) {
+                            realMp3Player.currentTime = Math.min(currentTime, realMp3Player.duration - 0.1);
+                        }
+                        realMp3Player.play().catch(() => {});
+                        isMusicPlaying = true;
+                    }
                     syncPlayButtonUI();
                 }
             };
